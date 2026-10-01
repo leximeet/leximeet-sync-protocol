@@ -1,0 +1,5305 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "LexiMeet 云端 Sync API",
+    "version": "1.0.0",
+    "description": "设计合同；服务尚须实现与联合验收。认证沿用客户端 Bearer，公开契约不依赖后端框架。"
+  },
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "servers": [
+    {
+      "url": "https://api.example.invalid/app-api/leximeet/v1",
+      "description": "示例地址，实际来源由部署配置给出"
+    }
+  ],
+  "paths": {
+    "/sync/capabilities": {
+      "get": {
+        "operationId": "getSyncCapabilities",
+        "summary": "查询同步能力与限额",
+        "parameters": [],
+        "security": [
+          {
+            "clientBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；push 的逐项失败在 receipts 中表达",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_CapabilitiesResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "会话失效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "权限不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "资源不存在或不属于当前账号",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "世代、能力或业务版本冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "游标或快照过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "超出帧或批次预算",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Content-Type 不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "结构或语义无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "限流，尊重 Retry-After",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "内部错误，不泄露堆栈，提交结果未知时查询回执",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sync/workspaces": {
+      "get": {
+        "operationId": "listSyncWorkspaces",
+        "summary": "查询本人可见工作区",
+        "parameters": [],
+        "security": [
+          {
+            "clientBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；push 的逐项失败在 receipts 中表达",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_WorkspacesResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "会话失效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "权限不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "资源不存在或不属于当前账号",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "世代、能力或业务版本冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "游标或快照过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "超出帧或批次预算",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Content-Type 不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "结构或语义无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "限流，尊重 Retry-After",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "内部错误，不泄露堆栈，提交结果未知时查询回执",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createSyncWorkspace",
+        "summary": "显式创建或幂等绑定本机工作区",
+        "parameters": [],
+        "security": [
+          {
+            "clientBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；push 的逐项失败在 receipts 中表达",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_WorkspaceResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "会话失效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "权限不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "资源不存在或不属于当前账号",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "世代、能力或业务版本冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "游标或快照过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "超出帧或批次预算",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Content-Type 不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "结构或语义无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "限流，尊重 Retry-After",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "内部错误，不泄露堆栈，提交结果未知时查询回执",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Sync_CreateWorkspaceRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sync/workspaces/{workspaceId}": {
+      "get": {
+        "operationId": "getSyncWorkspace",
+        "summary": "查询工作区世代与增量头",
+        "parameters": [
+          {
+            "name": "workspaceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Domain_Uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "clientBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；push 的逐项失败在 receipts 中表达",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_WorkspaceResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "会话失效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "权限不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "资源不存在或不属于当前账号",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "世代、能力或业务版本冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "游标或快照过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "超出帧或批次预算",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Content-Type 不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "结构或语义无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "限流，尊重 Retry-After",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "内部错误，不泄露堆栈，提交结果未知时查询回执",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sync/workspaces/{workspaceId}/push": {
+      "post": {
+        "operationId": "pushMutations",
+        "summary": "逐项事务提交有界变更",
+        "parameters": [
+          {
+            "name": "workspaceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Domain_Uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "clientBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；push 的逐项失败在 receipts 中表达",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_PushResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "会话失效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "权限不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "资源不存在或不属于当前账号",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "世代、能力或业务版本冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "游标或快照过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "超出帧或批次预算",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Content-Type 不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "结构或语义无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "限流，尊重 Retry-After",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "内部错误，不泄露堆栈，提交结果未知时查询回执",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Sync_PushRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sync/workspaces/{workspaceId}/changes": {
+      "get": {
+        "operationId": "pullChanges",
+        "summary": "在一致水位内分页读取变更",
+        "parameters": [
+          {
+            "name": "workspaceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Domain_Uuid"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Domain_Cursor"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "generation",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Domain_Uuid"
+            }
+          },
+          {
+            "name": "deviceId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Domain_Uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "clientBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；push 的逐项失败在 receipts 中表达",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ChangesResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "会话失效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "权限不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "资源不存在或不属于当前账号",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "世代、能力或业务版本冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "游标或快照过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "超出帧或批次预算",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Content-Type 不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "结构或语义无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "限流，尊重 Retry-After",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "内部错误，不泄露堆栈，提交结果未知时查询回执",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sync/workspaces/{workspaceId}/snapshots": {
+      "post": {
+        "operationId": "createSnapshot",
+        "summary": "创建有租期的一致快照",
+        "parameters": [
+          {
+            "name": "workspaceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Domain_Uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "clientBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；push 的逐项失败在 receipts 中表达",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_SnapshotResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "会话失效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "权限不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "资源不存在或不属于当前账号",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "世代、能力或业务版本冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "游标或快照过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "超出帧或批次预算",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Content-Type 不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "结构或语义无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "限流，尊重 Retry-After",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "内部错误，不泄露堆栈，提交结果未知时查询回执",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Sync_SnapshotRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sync/workspaces/{workspaceId}/snapshots/{snapshotId}": {
+      "get": {
+        "operationId": "getSnapshotPage",
+        "summary": "分页读取快照和最后同步游标",
+        "parameters": [
+          {
+            "name": "workspaceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Domain_Uuid"
+            }
+          },
+          {
+            "name": "snapshotId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Domain_Uuid"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Domain_Cursor"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "generation",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Domain_Uuid"
+            }
+          },
+          {
+            "name": "deviceId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Domain_Uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "clientBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；push 的逐项失败在 receipts 中表达",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_SnapshotPageResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "会话失效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "权限不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "资源不存在或不属于当前账号",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "世代、能力或业务版本冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "游标或快照过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "超出帧或批次预算",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Content-Type 不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "结构或语义无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "限流，尊重 Retry-After",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "内部错误，不泄露堆栈，提交结果未知时查询回执",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sync/workspaces/{workspaceId}/receipts/query": {
+      "post": {
+        "operationId": "queryMutationReceipts",
+        "summary": "查询未知提交结果",
+        "parameters": [
+          {
+            "name": "workspaceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Domain_Uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "clientBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；push 的逐项失败在 receipts 中表达",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ReceiptsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "会话失效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "权限不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "资源不存在或不属于当前账号",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "世代、能力或业务版本冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "游标或快照过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "超出帧或批次预算",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Content-Type 不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "结构或语义无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "限流，尊重 Retry-After",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "内部错误，不泄露堆栈，提交结果未知时查询回执",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync_ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Sync_ReceiptsRequest"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "clientBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "由独立认证服务签发；不接受任意 userId 声明"
+      }
+    },
+    "schemas": {
+      "Domain_Uuid": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "Domain_Revision": {
+        "type": "string",
+        "pattern": "^(0|[1-9][0-9]*)$",
+        "maxLength": 40
+      },
+      "Domain_Version": {
+        "type": "string",
+        "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+        "maxLength": 40
+      },
+      "Domain_Timestamp": {
+        "type": "string",
+        "format": "date-time",
+        "pattern": "\\.[0-9]{3}Z$",
+        "maxLength": 24
+      },
+      "Domain_Day": {
+        "type": "string",
+        "format": "date",
+        "maxLength": 10
+      },
+      "Domain_TimeZone": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      },
+      "Domain_Cursor": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024,
+        "pattern": "^[A-Za-z0-9._~-]+$"
+      },
+      "Domain_Sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "Domain_WordKey": {
+        "type": "string",
+        "pattern": "^(dict|custom):[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "Domain_WordRef": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "dictionary"
+              },
+              "entryId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "release": {
+                "$ref": "#/components/schemas/Domain_Version"
+              },
+              "entrySchema": {
+                "const": "leximeet.entry.v2"
+              }
+            },
+            "required": [
+              "kind",
+              "entryId",
+              "release",
+              "entrySchema"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "custom"
+              },
+              "customId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "headword": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "language": {
+                "const": "en"
+              }
+            },
+            "required": [
+              "kind",
+              "customId",
+              "headword",
+              "language"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Domain_Origin": {
+        "type": "object",
+        "properties": {
+          "deviceId": {
+            "$ref": "#/components/schemas/Domain_Uuid"
+          },
+          "clientKind": {
+            "type": "string",
+            "enum": [
+              "desktop",
+              "browser"
+            ]
+          }
+        },
+        "required": [
+          "deviceId",
+          "clientKind"
+        ],
+        "additionalProperties": false
+      },
+      "Domain_Goal": {
+        "anyOf": [
+          {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "catalog"
+                  },
+                  "catalogId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "release": {
+                    "$ref": "#/components/schemas/Domain_Version"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "catalogId",
+                  "release"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "dictionary"
+                  },
+                  "edition": {
+                    "type": "string",
+                    "enum": [
+                      "lite-text",
+                      "core-text",
+                      "full-text"
+                    ]
+                  },
+                  "release": {
+                    "$ref": "#/components/schemas/Domain_Version"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "edition",
+                  "release"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "Domain_WordData": {
+        "type": "object",
+        "properties": {
+          "word": {
+            "$ref": "#/components/schemas/Domain_WordRef"
+          },
+          "personalMeaning": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4000
+          },
+          "note": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 20000
+          },
+          "collected": {
+            "type": "boolean"
+          },
+          "manualMastered": {
+            "type": "boolean"
+          },
+          "notebookIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Domain_Uuid"
+            },
+            "minItems": 0,
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "tagIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Domain_Uuid"
+            },
+            "minItems": 0,
+            "maxItems": 100,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "word",
+          "personalMeaning",
+          "note",
+          "collected",
+          "manualMastered",
+          "notebookIds",
+          "tagIds"
+        ],
+        "additionalProperties": false
+      },
+      "Domain_NotebookData": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000
+          }
+        },
+        "required": [
+          "name",
+          "color",
+          "position"
+        ],
+        "additionalProperties": false
+      },
+      "Domain_TagData": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          }
+        },
+        "required": [
+          "name",
+          "color"
+        ],
+        "additionalProperties": false
+      },
+      "Domain_StudyPlanData": {
+        "type": "object",
+        "properties": {
+          "goal": {
+            "$ref": "#/components/schemas/Domain_Goal"
+          },
+          "dailyNew": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "dailyReview": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 500
+          },
+          "startedOn": {
+            "$ref": "#/components/schemas/Domain_Day"
+          },
+          "timeZone": {
+            "$ref": "#/components/schemas/Domain_TimeZone"
+          },
+          "reminderTime": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "completionPolicy": {
+            "type": "string",
+            "enum": [
+              "lenient",
+              "normal",
+              "strict"
+            ]
+          }
+        },
+        "required": [
+          "goal",
+          "dailyNew",
+          "dailyReview",
+          "startedOn",
+          "timeZone",
+          "reminderTime",
+          "completionPolicy"
+        ],
+        "additionalProperties": false
+      },
+      "Domain_Range": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7999
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8000
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ],
+        "additionalProperties": false
+      },
+      "Domain_EncounterData": {
+        "type": "object",
+        "properties": {
+          "word": {
+            "$ref": "#/components/schemas/Domain_WordRef"
+          },
+          "surface": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "originalSentence": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "savedExcerpt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "occurrenceRanges": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Domain_Range"
+            },
+            "minItems": 1,
+            "maxItems": 100,
+            "uniqueItems": false
+          },
+          "excerptRanges": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Domain_Range"
+            },
+            "minItems": 1,
+            "maxItems": 100,
+            "uniqueItems": false
+          },
+          "annotation": {
+            "type": "object",
+            "properties": {
+              "meaningSupplement": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 4000
+              },
+              "note": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 20000
+              }
+            },
+            "required": [
+              "meaningSupplement",
+              "note"
+            ],
+            "additionalProperties": false
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 300
+              },
+              "url": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "title",
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          "timeZone": {
+            "$ref": "#/components/schemas/Domain_TimeZone"
+          },
+          "occurredAt": {
+            "$ref": "#/components/schemas/Domain_Timestamp"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/Domain_Origin"
+          }
+        },
+        "required": [
+          "word",
+          "surface",
+          "originalSentence",
+          "savedExcerpt",
+          "occurrenceRanges",
+          "excerptRanges",
+          "annotation",
+          "source",
+          "timeZone",
+          "occurredAt",
+          "origin"
+        ],
+        "additionalProperties": false
+      },
+      "Domain_ReviewData": {
+        "type": "object",
+        "properties": {
+          "word": {
+            "$ref": "#/components/schemas/Domain_WordRef"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "new",
+              "review"
+            ]
+          },
+          "rating": {
+            "type": "string",
+            "enum": [
+              "again",
+              "hard",
+              "good",
+              "easy"
+            ]
+          },
+          "algorithmProfileId": {
+            "const": "leximeet.fsrs6/1"
+          },
+          "timeZone": {
+            "$ref": "#/components/schemas/Domain_TimeZone"
+          },
+          "studyDay": {
+            "$ref": "#/components/schemas/Domain_Day"
+          },
+          "completionPolicy": {
+            "type": "string",
+            "enum": [
+              "lenient",
+              "normal",
+              "strict"
+            ]
+          },
+          "completed": {
+            "type": "boolean"
+          },
+          "initialDueAt": {
+            "$ref": "#/components/schemas/Domain_Timestamp"
+          },
+          "occurredAt": {
+            "$ref": "#/components/schemas/Domain_Timestamp"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/Domain_Origin"
+          }
+        },
+        "required": [
+          "word",
+          "kind",
+          "rating",
+          "algorithmProfileId",
+          "timeZone",
+          "studyDay",
+          "completionPolicy",
+          "completed",
+          "initialDueAt",
+          "occurredAt",
+          "origin"
+        ],
+        "additionalProperties": false
+      },
+      "Domain_PracticeMode": {
+        "type": "string",
+        "enum": [
+          "meaning-choice",
+          "word-choice",
+          "listening",
+          "cloze",
+          "copy",
+          "recall"
+        ]
+      },
+      "Domain_PracticeData": {
+        "type": "object",
+        "properties": {
+          "word": {
+            "$ref": "#/components/schemas/Domain_WordRef"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/Domain_PracticeMode"
+          },
+          "correct": {
+            "type": "boolean"
+          },
+          "durationMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3600000
+          },
+          "occurredAt": {
+            "$ref": "#/components/schemas/Domain_Timestamp"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/Domain_Origin"
+          }
+        },
+        "required": [
+          "word",
+          "mode",
+          "correct",
+          "durationMs",
+          "occurredAt",
+          "origin"
+        ],
+        "additionalProperties": false
+      },
+      "Domain_RetractionData": {
+        "type": "object",
+        "properties": {
+          "targetType": {
+            "type": "string",
+            "enum": [
+              "encounter",
+              "review",
+              "practice"
+            ]
+          },
+          "targetId": {
+            "$ref": "#/components/schemas/Domain_Uuid"
+          },
+          "occurredAt": {
+            "$ref": "#/components/schemas/Domain_Timestamp"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/Domain_Origin"
+          }
+        },
+        "required": [
+          "targetType",
+          "targetId",
+          "occurredAt",
+          "origin"
+        ],
+        "additionalProperties": false
+      },
+      "Domain_WordPatch": {
+        "type": "object",
+        "properties": {
+          "personalMeaning": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4000
+          },
+          "note": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 20000
+          },
+          "collected": {
+            "type": "boolean"
+          },
+          "manualMastered": {
+            "type": "boolean"
+          },
+          "notebookIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Domain_Uuid"
+            },
+            "minItems": 0,
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "tagIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Domain_Uuid"
+            },
+            "minItems": 0,
+            "maxItems": 100,
+            "uniqueItems": true
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "minProperties": 1
+      },
+      "Domain_NotebookPatch": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "minProperties": 1
+      },
+      "Domain_TagPatch": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "minProperties": 1
+      },
+      "Domain_StudyPlanPatch": {
+        "type": "object",
+        "properties": {
+          "goal": {
+            "$ref": "#/components/schemas/Domain_Goal"
+          },
+          "dailyNew": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "dailyReview": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 500
+          },
+          "startedOn": {
+            "$ref": "#/components/schemas/Domain_Day"
+          },
+          "timeZone": {
+            "$ref": "#/components/schemas/Domain_TimeZone"
+          },
+          "reminderTime": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "completionPolicy": {
+            "type": "string",
+            "enum": [
+              "lenient",
+              "normal",
+              "strict"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "minProperties": 1
+      },
+      "Domain_EntityRef": {
+        "type": "object",
+        "properties": {
+          "entityType": {
+            "type": "string",
+            "enum": [
+              "word",
+              "notebook",
+              "tag",
+              "studyPlan",
+              "encounter",
+              "review",
+              "practice",
+              "retraction"
+            ]
+          },
+          "entityId": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              {
+                "$ref": "#/components/schemas/Domain_WordKey"
+              }
+            ]
+          }
+        },
+        "required": [
+          "entityType",
+          "entityId"
+        ],
+        "additionalProperties": false
+      },
+      "Domain_EntityRecord": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "entityType": {
+                "const": "word"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_WordKey"
+              },
+              "revision": {
+                "$ref": "#/components/schemas/Domain_Revision"
+              },
+              "deletedAt": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Domain_Timestamp"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_WordData"
+              }
+            },
+            "required": [
+              "entityType",
+              "entityId",
+              "revision",
+              "deletedAt",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "entityType": {
+                "const": "notebook"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "revision": {
+                "$ref": "#/components/schemas/Domain_Revision"
+              },
+              "deletedAt": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Domain_Timestamp"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_NotebookData"
+              }
+            },
+            "required": [
+              "entityType",
+              "entityId",
+              "revision",
+              "deletedAt",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "entityType": {
+                "const": "tag"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "revision": {
+                "$ref": "#/components/schemas/Domain_Revision"
+              },
+              "deletedAt": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Domain_Timestamp"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_TagData"
+              }
+            },
+            "required": [
+              "entityType",
+              "entityId",
+              "revision",
+              "deletedAt",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "entityType": {
+                "const": "studyPlan"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "revision": {
+                "$ref": "#/components/schemas/Domain_Revision"
+              },
+              "deletedAt": {
+                "type": "null"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_StudyPlanData"
+              }
+            },
+            "required": [
+              "entityType",
+              "entityId",
+              "revision",
+              "deletedAt",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "entityType": {
+                "const": "encounter"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "revision": {
+                "$ref": "#/components/schemas/Domain_Revision"
+              },
+              "deletedAt": {
+                "type": "null"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_EncounterData"
+              }
+            },
+            "required": [
+              "entityType",
+              "entityId",
+              "revision",
+              "deletedAt",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "entityType": {
+                "const": "review"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "revision": {
+                "$ref": "#/components/schemas/Domain_Revision"
+              },
+              "deletedAt": {
+                "type": "null"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_ReviewData"
+              }
+            },
+            "required": [
+              "entityType",
+              "entityId",
+              "revision",
+              "deletedAt",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "entityType": {
+                "const": "practice"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "revision": {
+                "$ref": "#/components/schemas/Domain_Revision"
+              },
+              "deletedAt": {
+                "type": "null"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_PracticeData"
+              }
+            },
+            "required": [
+              "entityType",
+              "entityId",
+              "revision",
+              "deletedAt",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "entityType": {
+                "const": "retraction"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "revision": {
+                "$ref": "#/components/schemas/Domain_Revision"
+              },
+              "deletedAt": {
+                "type": "null"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_RetractionData"
+              }
+            },
+            "required": [
+              "entityType",
+              "entityId",
+              "revision",
+              "deletedAt",
+              "data"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Domain_WordRecord": {
+        "type": "object",
+        "properties": {
+          "entityType": {
+            "const": "word"
+          },
+          "entityId": {
+            "$ref": "#/components/schemas/Domain_WordKey"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Domain_Revision"
+          },
+          "deletedAt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Domain_Timestamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/Domain_WordData"
+          }
+        },
+        "required": [
+          "entityType",
+          "entityId",
+          "revision",
+          "deletedAt",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "Domain_NotebookRecord": {
+        "type": "object",
+        "properties": {
+          "entityType": {
+            "const": "notebook"
+          },
+          "entityId": {
+            "$ref": "#/components/schemas/Domain_Uuid"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Domain_Revision"
+          },
+          "deletedAt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Domain_Timestamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/Domain_NotebookData"
+          }
+        },
+        "required": [
+          "entityType",
+          "entityId",
+          "revision",
+          "deletedAt",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "Domain_TagRecord": {
+        "type": "object",
+        "properties": {
+          "entityType": {
+            "const": "tag"
+          },
+          "entityId": {
+            "$ref": "#/components/schemas/Domain_Uuid"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Domain_Revision"
+          },
+          "deletedAt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Domain_Timestamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/Domain_TagData"
+          }
+        },
+        "required": [
+          "entityType",
+          "entityId",
+          "revision",
+          "deletedAt",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "Domain_StudyPlanRecord": {
+        "type": "object",
+        "properties": {
+          "entityType": {
+            "const": "studyPlan"
+          },
+          "entityId": {
+            "$ref": "#/components/schemas/Domain_Uuid"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Domain_Revision"
+          },
+          "deletedAt": {
+            "type": "null"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Domain_StudyPlanData"
+          }
+        },
+        "required": [
+          "entityType",
+          "entityId",
+          "revision",
+          "deletedAt",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "Domain_EncounterRecord": {
+        "type": "object",
+        "properties": {
+          "entityType": {
+            "const": "encounter"
+          },
+          "entityId": {
+            "$ref": "#/components/schemas/Domain_Uuid"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Domain_Revision"
+          },
+          "deletedAt": {
+            "type": "null"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Domain_EncounterData"
+          }
+        },
+        "required": [
+          "entityType",
+          "entityId",
+          "revision",
+          "deletedAt",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "Domain_ReviewRecord": {
+        "type": "object",
+        "properties": {
+          "entityType": {
+            "const": "review"
+          },
+          "entityId": {
+            "$ref": "#/components/schemas/Domain_Uuid"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Domain_Revision"
+          },
+          "deletedAt": {
+            "type": "null"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Domain_ReviewData"
+          }
+        },
+        "required": [
+          "entityType",
+          "entityId",
+          "revision",
+          "deletedAt",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "Domain_PracticeRecord": {
+        "type": "object",
+        "properties": {
+          "entityType": {
+            "const": "practice"
+          },
+          "entityId": {
+            "$ref": "#/components/schemas/Domain_Uuid"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Domain_Revision"
+          },
+          "deletedAt": {
+            "type": "null"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Domain_PracticeData"
+          }
+        },
+        "required": [
+          "entityType",
+          "entityId",
+          "revision",
+          "deletedAt",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "Domain_RetractionRecord": {
+        "type": "object",
+        "properties": {
+          "entityType": {
+            "const": "retraction"
+          },
+          "entityId": {
+            "$ref": "#/components/schemas/Domain_Uuid"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Domain_Revision"
+          },
+          "deletedAt": {
+            "type": "null"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Domain_RetractionData"
+          }
+        },
+        "required": [
+          "entityType",
+          "entityId",
+          "revision",
+          "deletedAt",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "Domain_WorkspaceIdentity": {
+        "type": "object",
+        "properties": {
+          "workspaceId": {
+            "$ref": "#/components/schemas/Domain_Uuid"
+          },
+          "generation": {
+            "$ref": "#/components/schemas/Domain_Uuid"
+          }
+        },
+        "required": [
+          "workspaceId",
+          "generation"
+        ],
+        "additionalProperties": false
+      },
+      "Domain_Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$",
+            "maxLength": 80
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "retryAfterMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 300000
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "retryable"
+        ],
+        "additionalProperties": false
+      },
+      "Domain_MemoryProjection": {
+        "type": "object",
+        "properties": {
+          "word": {
+            "$ref": "#/components/schemas/Domain_WordRef"
+          },
+          "profileId": {
+            "const": "leximeet.fsrs6/1"
+          },
+          "historyHash": {
+            "$ref": "#/components/schemas/Domain_Sha256"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Domain_Revision"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "new",
+              "learning",
+              "review",
+              "relearning"
+            ]
+          },
+          "step": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stability": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "difficulty": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 10
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dueAt": {
+            "$ref": "#/components/schemas/Domain_Timestamp"
+          },
+          "lastReviewAt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Domain_Timestamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "word",
+          "profileId",
+          "historyHash",
+          "revision",
+          "state",
+          "step",
+          "stability",
+          "difficulty",
+          "dueAt",
+          "lastReviewAt"
+        ],
+        "additionalProperties": false
+      },
+      "Domain_UuidRead": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "Domain_RevisionRead": {
+        "type": "string",
+        "pattern": "^(0|[1-9][0-9]*)$",
+        "maxLength": 40
+      },
+      "Domain_VersionRead": {
+        "type": "string",
+        "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+        "maxLength": 40
+      },
+      "Domain_TimestampRead": {
+        "type": "string",
+        "format": "date-time",
+        "pattern": "\\.[0-9]{3}Z$",
+        "maxLength": 24
+      },
+      "Domain_DayRead": {
+        "type": "string",
+        "format": "date",
+        "maxLength": 10
+      },
+      "Domain_TimeZoneRead": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      },
+      "Domain_CursorRead": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024,
+        "pattern": "^[A-Za-z0-9._~-]+$"
+      },
+      "Domain_Sha256Read": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "Domain_WordKeyRead": {
+        "type": "string",
+        "pattern": "^(dict|custom):[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "Domain_WordRefRead": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "dictionary"
+              },
+              "entryId": {
+                "$ref": "#/components/schemas/Domain_UuidRead"
+              },
+              "release": {
+                "$ref": "#/components/schemas/Domain_VersionRead"
+              },
+              "entrySchema": {
+                "const": "leximeet.entry.v2"
+              }
+            },
+            "required": [
+              "kind",
+              "entryId",
+              "release",
+              "entrySchema"
+            ],
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "custom"
+              },
+              "customId": {
+                "$ref": "#/components/schemas/Domain_UuidRead"
+              },
+              "headword": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "language": {
+                "const": "en"
+              }
+            },
+            "required": [
+              "kind",
+              "customId",
+              "headword",
+              "language"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      },
+      "Domain_OriginRead": {
+        "type": "object",
+        "properties": {
+          "deviceId": {
+            "$ref": "#/components/schemas/Domain_UuidRead"
+          },
+          "clientKind": {
+            "type": "string",
+            "enum": [
+              "desktop",
+              "browser"
+            ]
+          }
+        },
+        "required": [
+          "deviceId",
+          "clientKind"
+        ],
+        "additionalProperties": true
+      },
+      "Domain_GoalRead": {
+        "anyOf": [
+          {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "catalog"
+                  },
+                  "catalogId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "release": {
+                    "$ref": "#/components/schemas/Domain_VersionRead"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "catalogId",
+                  "release"
+                ],
+                "additionalProperties": true
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "dictionary"
+                  },
+                  "edition": {
+                    "type": "string",
+                    "enum": [
+                      "lite-text",
+                      "core-text",
+                      "full-text"
+                    ]
+                  },
+                  "release": {
+                    "$ref": "#/components/schemas/Domain_VersionRead"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "edition",
+                  "release"
+                ],
+                "additionalProperties": true
+              }
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "Domain_WordDataRead": {
+        "type": "object",
+        "properties": {
+          "word": {
+            "$ref": "#/components/schemas/Domain_WordRefRead"
+          },
+          "personalMeaning": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4000
+          },
+          "note": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 20000
+          },
+          "collected": {
+            "type": "boolean"
+          },
+          "manualMastered": {
+            "type": "boolean"
+          },
+          "notebookIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Domain_UuidRead"
+            },
+            "minItems": 0,
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "tagIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Domain_UuidRead"
+            },
+            "minItems": 0,
+            "maxItems": 100,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "word",
+          "personalMeaning",
+          "note",
+          "collected",
+          "manualMastered",
+          "notebookIds",
+          "tagIds"
+        ],
+        "additionalProperties": true
+      },
+      "Domain_NotebookDataRead": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000
+          }
+        },
+        "required": [
+          "name",
+          "color",
+          "position"
+        ],
+        "additionalProperties": true
+      },
+      "Domain_TagDataRead": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          }
+        },
+        "required": [
+          "name",
+          "color"
+        ],
+        "additionalProperties": true
+      },
+      "Domain_StudyPlanDataRead": {
+        "type": "object",
+        "properties": {
+          "goal": {
+            "$ref": "#/components/schemas/Domain_GoalRead"
+          },
+          "dailyNew": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "dailyReview": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 500
+          },
+          "startedOn": {
+            "$ref": "#/components/schemas/Domain_DayRead"
+          },
+          "timeZone": {
+            "$ref": "#/components/schemas/Domain_TimeZoneRead"
+          },
+          "reminderTime": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "completionPolicy": {
+            "type": "string",
+            "enum": [
+              "lenient",
+              "normal",
+              "strict"
+            ]
+          }
+        },
+        "required": [
+          "goal",
+          "dailyNew",
+          "dailyReview",
+          "startedOn",
+          "timeZone",
+          "reminderTime",
+          "completionPolicy"
+        ],
+        "additionalProperties": true
+      },
+      "Domain_RangeRead": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7999
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8000
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ],
+        "additionalProperties": true
+      },
+      "Domain_EncounterDataRead": {
+        "type": "object",
+        "properties": {
+          "word": {
+            "$ref": "#/components/schemas/Domain_WordRefRead"
+          },
+          "surface": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "originalSentence": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "savedExcerpt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "occurrenceRanges": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Domain_RangeRead"
+            },
+            "minItems": 1,
+            "maxItems": 100,
+            "uniqueItems": false
+          },
+          "excerptRanges": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Domain_RangeRead"
+            },
+            "minItems": 1,
+            "maxItems": 100,
+            "uniqueItems": false
+          },
+          "annotation": {
+            "type": "object",
+            "properties": {
+              "meaningSupplement": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 4000
+              },
+              "note": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 20000
+              }
+            },
+            "required": [
+              "meaningSupplement",
+              "note"
+            ],
+            "additionalProperties": true
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 300
+              },
+              "url": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "title",
+              "url"
+            ],
+            "additionalProperties": true
+          },
+          "timeZone": {
+            "$ref": "#/components/schemas/Domain_TimeZoneRead"
+          },
+          "occurredAt": {
+            "$ref": "#/components/schemas/Domain_TimestampRead"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/Domain_OriginRead"
+          }
+        },
+        "required": [
+          "word",
+          "surface",
+          "originalSentence",
+          "savedExcerpt",
+          "occurrenceRanges",
+          "excerptRanges",
+          "annotation",
+          "source",
+          "timeZone",
+          "occurredAt",
+          "origin"
+        ],
+        "additionalProperties": true
+      },
+      "Domain_ReviewDataRead": {
+        "type": "object",
+        "properties": {
+          "word": {
+            "$ref": "#/components/schemas/Domain_WordRefRead"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "new",
+              "review"
+            ]
+          },
+          "rating": {
+            "type": "string",
+            "enum": [
+              "again",
+              "hard",
+              "good",
+              "easy"
+            ]
+          },
+          "algorithmProfileId": {
+            "const": "leximeet.fsrs6/1"
+          },
+          "timeZone": {
+            "$ref": "#/components/schemas/Domain_TimeZoneRead"
+          },
+          "studyDay": {
+            "$ref": "#/components/schemas/Domain_DayRead"
+          },
+          "completionPolicy": {
+            "type": "string",
+            "enum": [
+              "lenient",
+              "normal",
+              "strict"
+            ]
+          },
+          "completed": {
+            "type": "boolean"
+          },
+          "initialDueAt": {
+            "$ref": "#/components/schemas/Domain_TimestampRead"
+          },
+          "occurredAt": {
+            "$ref": "#/components/schemas/Domain_TimestampRead"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/Domain_OriginRead"
+          }
+        },
+        "required": [
+          "word",
+          "kind",
+          "rating",
+          "algorithmProfileId",
+          "timeZone",
+          "studyDay",
+          "completionPolicy",
+          "completed",
+          "initialDueAt",
+          "occurredAt",
+          "origin"
+        ],
+        "additionalProperties": true
+      },
+      "Domain_PracticeModeRead": {
+        "type": "string",
+        "enum": [
+          "meaning-choice",
+          "word-choice",
+          "listening",
+          "cloze",
+          "copy",
+          "recall"
+        ]
+      },
+      "Domain_PracticeDataRead": {
+        "type": "object",
+        "properties": {
+          "word": {
+            "$ref": "#/components/schemas/Domain_WordRefRead"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/Domain_PracticeModeRead"
+          },
+          "correct": {
+            "type": "boolean"
+          },
+          "durationMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3600000
+          },
+          "occurredAt": {
+            "$ref": "#/components/schemas/Domain_TimestampRead"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/Domain_OriginRead"
+          }
+        },
+        "required": [
+          "word",
+          "mode",
+          "correct",
+          "durationMs",
+          "occurredAt",
+          "origin"
+        ],
+        "additionalProperties": true
+      },
+      "Domain_RetractionDataRead": {
+        "type": "object",
+        "properties": {
+          "targetType": {
+            "type": "string",
+            "enum": [
+              "encounter",
+              "review",
+              "practice"
+            ]
+          },
+          "targetId": {
+            "$ref": "#/components/schemas/Domain_UuidRead"
+          },
+          "occurredAt": {
+            "$ref": "#/components/schemas/Domain_TimestampRead"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/Domain_OriginRead"
+          }
+        },
+        "required": [
+          "targetType",
+          "targetId",
+          "occurredAt",
+          "origin"
+        ],
+        "additionalProperties": true
+      },
+      "Domain_WordPatchRead": {
+        "type": "object",
+        "properties": {
+          "personalMeaning": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4000
+          },
+          "note": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 20000
+          },
+          "collected": {
+            "type": "boolean"
+          },
+          "manualMastered": {
+            "type": "boolean"
+          },
+          "notebookIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Domain_UuidRead"
+            },
+            "minItems": 0,
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "tagIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Domain_UuidRead"
+            },
+            "minItems": 0,
+            "maxItems": 100,
+            "uniqueItems": true
+          }
+        },
+        "required": [],
+        "additionalProperties": true,
+        "minProperties": 1
+      },
+      "Domain_NotebookPatchRead": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000
+          }
+        },
+        "required": [],
+        "additionalProperties": true,
+        "minProperties": 1
+      },
+      "Domain_TagPatchRead": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          }
+        },
+        "required": [],
+        "additionalProperties": true,
+        "minProperties": 1
+      },
+      "Domain_StudyPlanPatchRead": {
+        "type": "object",
+        "properties": {
+          "goal": {
+            "$ref": "#/components/schemas/Domain_GoalRead"
+          },
+          "dailyNew": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "dailyReview": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 500
+          },
+          "startedOn": {
+            "$ref": "#/components/schemas/Domain_DayRead"
+          },
+          "timeZone": {
+            "$ref": "#/components/schemas/Domain_TimeZoneRead"
+          },
+          "reminderTime": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "completionPolicy": {
+            "type": "string",
+            "enum": [
+              "lenient",
+              "normal",
+              "strict"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": true,
+        "minProperties": 1
+      },
+      "Domain_EntityRefRead": {
+        "type": "object",
+        "properties": {
+          "entityType": {
+            "type": "string",
+            "enum": [
+              "word",
+              "notebook",
+              "tag",
+              "studyPlan",
+              "encounter",
+              "review",
+              "practice",
+              "retraction"
+            ]
+          },
+          "entityId": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Domain_UuidRead"
+              },
+              {
+                "$ref": "#/components/schemas/Domain_WordKeyRead"
+              }
+            ]
+          }
+        },
+        "required": [
+          "entityType",
+          "entityId"
+        ],
+        "additionalProperties": true
+      },
+      "Domain_EntityRecordRead": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "entityType": {
+                "const": "word"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_WordKeyRead"
+              },
+              "revision": {
+                "$ref": "#/components/schemas/Domain_RevisionRead"
+              },
+              "deletedAt": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Domain_TimestampRead"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_WordDataRead"
+              }
+            },
+            "required": [
+              "entityType",
+              "entityId",
+              "revision",
+              "deletedAt",
+              "data"
+            ],
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "properties": {
+              "entityType": {
+                "const": "notebook"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_UuidRead"
+              },
+              "revision": {
+                "$ref": "#/components/schemas/Domain_RevisionRead"
+              },
+              "deletedAt": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Domain_TimestampRead"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_NotebookDataRead"
+              }
+            },
+            "required": [
+              "entityType",
+              "entityId",
+              "revision",
+              "deletedAt",
+              "data"
+            ],
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "properties": {
+              "entityType": {
+                "const": "tag"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_UuidRead"
+              },
+              "revision": {
+                "$ref": "#/components/schemas/Domain_RevisionRead"
+              },
+              "deletedAt": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Domain_TimestampRead"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_TagDataRead"
+              }
+            },
+            "required": [
+              "entityType",
+              "entityId",
+              "revision",
+              "deletedAt",
+              "data"
+            ],
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "properties": {
+              "entityType": {
+                "const": "studyPlan"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_UuidRead"
+              },
+              "revision": {
+                "$ref": "#/components/schemas/Domain_RevisionRead"
+              },
+              "deletedAt": {
+                "type": "null"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_StudyPlanDataRead"
+              }
+            },
+            "required": [
+              "entityType",
+              "entityId",
+              "revision",
+              "deletedAt",
+              "data"
+            ],
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "properties": {
+              "entityType": {
+                "const": "encounter"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_UuidRead"
+              },
+              "revision": {
+                "$ref": "#/components/schemas/Domain_RevisionRead"
+              },
+              "deletedAt": {
+                "type": "null"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_EncounterDataRead"
+              }
+            },
+            "required": [
+              "entityType",
+              "entityId",
+              "revision",
+              "deletedAt",
+              "data"
+            ],
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "properties": {
+              "entityType": {
+                "const": "review"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_UuidRead"
+              },
+              "revision": {
+                "$ref": "#/components/schemas/Domain_RevisionRead"
+              },
+              "deletedAt": {
+                "type": "null"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_ReviewDataRead"
+              }
+            },
+            "required": [
+              "entityType",
+              "entityId",
+              "revision",
+              "deletedAt",
+              "data"
+            ],
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "properties": {
+              "entityType": {
+                "const": "practice"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_UuidRead"
+              },
+              "revision": {
+                "$ref": "#/components/schemas/Domain_RevisionRead"
+              },
+              "deletedAt": {
+                "type": "null"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_PracticeDataRead"
+              }
+            },
+            "required": [
+              "entityType",
+              "entityId",
+              "revision",
+              "deletedAt",
+              "data"
+            ],
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "properties": {
+              "entityType": {
+                "const": "retraction"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_UuidRead"
+              },
+              "revision": {
+                "$ref": "#/components/schemas/Domain_RevisionRead"
+              },
+              "deletedAt": {
+                "type": "null"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_RetractionDataRead"
+              }
+            },
+            "required": [
+              "entityType",
+              "entityId",
+              "revision",
+              "deletedAt",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      },
+      "Domain_WordRecordRead": {
+        "type": "object",
+        "properties": {
+          "entityType": {
+            "const": "word"
+          },
+          "entityId": {
+            "$ref": "#/components/schemas/Domain_WordKeyRead"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Domain_RevisionRead"
+          },
+          "deletedAt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Domain_TimestampRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/Domain_WordDataRead"
+          }
+        },
+        "required": [
+          "entityType",
+          "entityId",
+          "revision",
+          "deletedAt",
+          "data"
+        ],
+        "additionalProperties": true
+      },
+      "Domain_NotebookRecordRead": {
+        "type": "object",
+        "properties": {
+          "entityType": {
+            "const": "notebook"
+          },
+          "entityId": {
+            "$ref": "#/components/schemas/Domain_UuidRead"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Domain_RevisionRead"
+          },
+          "deletedAt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Domain_TimestampRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/Domain_NotebookDataRead"
+          }
+        },
+        "required": [
+          "entityType",
+          "entityId",
+          "revision",
+          "deletedAt",
+          "data"
+        ],
+        "additionalProperties": true
+      },
+      "Domain_TagRecordRead": {
+        "type": "object",
+        "properties": {
+          "entityType": {
+            "const": "tag"
+          },
+          "entityId": {
+            "$ref": "#/components/schemas/Domain_UuidRead"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Domain_RevisionRead"
+          },
+          "deletedAt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Domain_TimestampRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/Domain_TagDataRead"
+          }
+        },
+        "required": [
+          "entityType",
+          "entityId",
+          "revision",
+          "deletedAt",
+          "data"
+        ],
+        "additionalProperties": true
+      },
+      "Domain_StudyPlanRecordRead": {
+        "type": "object",
+        "properties": {
+          "entityType": {
+            "const": "studyPlan"
+          },
+          "entityId": {
+            "$ref": "#/components/schemas/Domain_UuidRead"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Domain_RevisionRead"
+          },
+          "deletedAt": {
+            "type": "null"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Domain_StudyPlanDataRead"
+          }
+        },
+        "required": [
+          "entityType",
+          "entityId",
+          "revision",
+          "deletedAt",
+          "data"
+        ],
+        "additionalProperties": true
+      },
+      "Domain_EncounterRecordRead": {
+        "type": "object",
+        "properties": {
+          "entityType": {
+            "const": "encounter"
+          },
+          "entityId": {
+            "$ref": "#/components/schemas/Domain_UuidRead"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Domain_RevisionRead"
+          },
+          "deletedAt": {
+            "type": "null"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Domain_EncounterDataRead"
+          }
+        },
+        "required": [
+          "entityType",
+          "entityId",
+          "revision",
+          "deletedAt",
+          "data"
+        ],
+        "additionalProperties": true
+      },
+      "Domain_ReviewRecordRead": {
+        "type": "object",
+        "properties": {
+          "entityType": {
+            "const": "review"
+          },
+          "entityId": {
+            "$ref": "#/components/schemas/Domain_UuidRead"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Domain_RevisionRead"
+          },
+          "deletedAt": {
+            "type": "null"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Domain_ReviewDataRead"
+          }
+        },
+        "required": [
+          "entityType",
+          "entityId",
+          "revision",
+          "deletedAt",
+          "data"
+        ],
+        "additionalProperties": true
+      },
+      "Domain_PracticeRecordRead": {
+        "type": "object",
+        "properties": {
+          "entityType": {
+            "const": "practice"
+          },
+          "entityId": {
+            "$ref": "#/components/schemas/Domain_UuidRead"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Domain_RevisionRead"
+          },
+          "deletedAt": {
+            "type": "null"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Domain_PracticeDataRead"
+          }
+        },
+        "required": [
+          "entityType",
+          "entityId",
+          "revision",
+          "deletedAt",
+          "data"
+        ],
+        "additionalProperties": true
+      },
+      "Domain_RetractionRecordRead": {
+        "type": "object",
+        "properties": {
+          "entityType": {
+            "const": "retraction"
+          },
+          "entityId": {
+            "$ref": "#/components/schemas/Domain_UuidRead"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Domain_RevisionRead"
+          },
+          "deletedAt": {
+            "type": "null"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Domain_RetractionDataRead"
+          }
+        },
+        "required": [
+          "entityType",
+          "entityId",
+          "revision",
+          "deletedAt",
+          "data"
+        ],
+        "additionalProperties": true
+      },
+      "Domain_WorkspaceIdentityRead": {
+        "type": "object",
+        "properties": {
+          "workspaceId": {
+            "$ref": "#/components/schemas/Domain_UuidRead"
+          },
+          "generation": {
+            "$ref": "#/components/schemas/Domain_UuidRead"
+          }
+        },
+        "required": [
+          "workspaceId",
+          "generation"
+        ],
+        "additionalProperties": true
+      },
+      "Domain_ErrorRead": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$",
+            "maxLength": 80
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "retryAfterMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 300000
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "retryable"
+        ],
+        "additionalProperties": true
+      },
+      "Domain_MemoryProjectionRead": {
+        "type": "object",
+        "properties": {
+          "word": {
+            "$ref": "#/components/schemas/Domain_WordRefRead"
+          },
+          "profileId": {
+            "const": "leximeet.fsrs6/1"
+          },
+          "historyHash": {
+            "$ref": "#/components/schemas/Domain_Sha256Read"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Domain_RevisionRead"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "new",
+              "learning",
+              "review",
+              "relearning"
+            ]
+          },
+          "step": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stability": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "difficulty": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 10
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dueAt": {
+            "$ref": "#/components/schemas/Domain_TimestampRead"
+          },
+          "lastReviewAt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Domain_TimestampRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "word",
+          "profileId",
+          "historyHash",
+          "revision",
+          "state",
+          "step",
+          "stability",
+          "difficulty",
+          "dueAt",
+          "lastReviewAt"
+        ],
+        "additionalProperties": true
+      },
+      "Sync_Client": {
+        "type": "object",
+        "properties": {
+          "deviceId": {
+            "$ref": "#/components/schemas/Domain_Uuid"
+          },
+          "clientKind": {
+            "type": "string",
+            "enum": [
+              "desktop",
+              "browser"
+            ]
+          },
+          "apiVersion": {
+            "$ref": "#/components/schemas/Domain_Version"
+          },
+          "supportedEntityTypes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "word",
+                "notebook",
+                "tag",
+                "studyPlan",
+                "encounter",
+                "review",
+                "practice",
+                "retraction"
+              ]
+            },
+            "minItems": 8,
+            "maxItems": 8,
+            "uniqueItems": true
+          },
+          "algorithmProfileIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "minItems": 1,
+            "maxItems": 20,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "deviceId",
+          "clientKind",
+          "apiVersion",
+          "supportedEntityTypes",
+          "algorithmProfileIds"
+        ],
+        "additionalProperties": false
+      },
+      "Sync_Mutation": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "mutationId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "entityType": {
+                "const": "word"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_WordKey"
+              },
+              "operation": {
+                "const": "create"
+              },
+              "baseRevision": {
+                "const": "0"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_WordData"
+              }
+            },
+            "required": [
+              "mutationId",
+              "entityType",
+              "entityId",
+              "operation",
+              "baseRevision",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "mutationId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "entityType": {
+                "const": "word"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_WordKey"
+              },
+              "operation": {
+                "const": "patch"
+              },
+              "baseRevision": {
+                "$ref": "#/components/schemas/Domain_Revision"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_WordPatch"
+              }
+            },
+            "required": [
+              "mutationId",
+              "entityType",
+              "entityId",
+              "operation",
+              "baseRevision",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "mutationId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "entityType": {
+                "const": "word"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_WordKey"
+              },
+              "operation": {
+                "const": "delete"
+              },
+              "baseRevision": {
+                "$ref": "#/components/schemas/Domain_Revision"
+              }
+            },
+            "required": [
+              "mutationId",
+              "entityType",
+              "entityId",
+              "operation",
+              "baseRevision"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "mutationId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "entityType": {
+                "const": "word"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_WordKey"
+              },
+              "operation": {
+                "const": "restore"
+              },
+              "baseRevision": {
+                "$ref": "#/components/schemas/Domain_Revision"
+              }
+            },
+            "required": [
+              "mutationId",
+              "entityType",
+              "entityId",
+              "operation",
+              "baseRevision"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "mutationId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "entityType": {
+                "const": "notebook"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "operation": {
+                "const": "create"
+              },
+              "baseRevision": {
+                "const": "0"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_NotebookData"
+              }
+            },
+            "required": [
+              "mutationId",
+              "entityType",
+              "entityId",
+              "operation",
+              "baseRevision",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "mutationId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "entityType": {
+                "const": "notebook"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "operation": {
+                "const": "patch"
+              },
+              "baseRevision": {
+                "$ref": "#/components/schemas/Domain_Revision"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_NotebookPatch"
+              }
+            },
+            "required": [
+              "mutationId",
+              "entityType",
+              "entityId",
+              "operation",
+              "baseRevision",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "mutationId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "entityType": {
+                "const": "notebook"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "operation": {
+                "const": "delete"
+              },
+              "baseRevision": {
+                "$ref": "#/components/schemas/Domain_Revision"
+              }
+            },
+            "required": [
+              "mutationId",
+              "entityType",
+              "entityId",
+              "operation",
+              "baseRevision"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "mutationId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "entityType": {
+                "const": "notebook"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "operation": {
+                "const": "restore"
+              },
+              "baseRevision": {
+                "$ref": "#/components/schemas/Domain_Revision"
+              }
+            },
+            "required": [
+              "mutationId",
+              "entityType",
+              "entityId",
+              "operation",
+              "baseRevision"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "mutationId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "entityType": {
+                "const": "tag"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "operation": {
+                "const": "create"
+              },
+              "baseRevision": {
+                "const": "0"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_TagData"
+              }
+            },
+            "required": [
+              "mutationId",
+              "entityType",
+              "entityId",
+              "operation",
+              "baseRevision",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "mutationId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "entityType": {
+                "const": "tag"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "operation": {
+                "const": "patch"
+              },
+              "baseRevision": {
+                "$ref": "#/components/schemas/Domain_Revision"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_TagPatch"
+              }
+            },
+            "required": [
+              "mutationId",
+              "entityType",
+              "entityId",
+              "operation",
+              "baseRevision",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "mutationId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "entityType": {
+                "const": "tag"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "operation": {
+                "const": "delete"
+              },
+              "baseRevision": {
+                "$ref": "#/components/schemas/Domain_Revision"
+              }
+            },
+            "required": [
+              "mutationId",
+              "entityType",
+              "entityId",
+              "operation",
+              "baseRevision"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "mutationId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "entityType": {
+                "const": "tag"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "operation": {
+                "const": "restore"
+              },
+              "baseRevision": {
+                "$ref": "#/components/schemas/Domain_Revision"
+              }
+            },
+            "required": [
+              "mutationId",
+              "entityType",
+              "entityId",
+              "operation",
+              "baseRevision"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "mutationId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "entityType": {
+                "const": "studyPlan"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "operation": {
+                "const": "create"
+              },
+              "baseRevision": {
+                "const": "0"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_StudyPlanData"
+              }
+            },
+            "required": [
+              "mutationId",
+              "entityType",
+              "entityId",
+              "operation",
+              "baseRevision",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "mutationId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "entityType": {
+                "const": "studyPlan"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "operation": {
+                "const": "patch"
+              },
+              "baseRevision": {
+                "$ref": "#/components/schemas/Domain_Revision"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_StudyPlanPatch"
+              }
+            },
+            "required": [
+              "mutationId",
+              "entityType",
+              "entityId",
+              "operation",
+              "baseRevision",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "mutationId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "entityType": {
+                "const": "encounter"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "operation": {
+                "const": "append"
+              },
+              "baseRevision": {
+                "const": "0"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_EncounterData"
+              }
+            },
+            "required": [
+              "mutationId",
+              "entityType",
+              "entityId",
+              "operation",
+              "baseRevision",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "mutationId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "entityType": {
+                "const": "review"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "operation": {
+                "const": "append"
+              },
+              "baseRevision": {
+                "const": "0"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_ReviewData"
+              }
+            },
+            "required": [
+              "mutationId",
+              "entityType",
+              "entityId",
+              "operation",
+              "baseRevision",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "mutationId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "entityType": {
+                "const": "practice"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "operation": {
+                "const": "append"
+              },
+              "baseRevision": {
+                "const": "0"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_PracticeData"
+              }
+            },
+            "required": [
+              "mutationId",
+              "entityType",
+              "entityId",
+              "operation",
+              "baseRevision",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "mutationId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "entityType": {
+                "const": "retraction"
+              },
+              "entityId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "operation": {
+                "const": "append"
+              },
+              "baseRevision": {
+                "const": "0"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Domain_RetractionData"
+              }
+            },
+            "required": [
+              "mutationId",
+              "entityType",
+              "entityId",
+              "operation",
+              "baseRevision",
+              "data"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Sync_Receipt": {
+        "type": "object",
+        "properties": {
+          "mutationId": {
+            "$ref": "#/components/schemas/Domain_Uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "applied",
+              "duplicate",
+              "conflict",
+              "rejected"
+            ]
+          },
+          "entity": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Domain_EntityRecordRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Domain_ErrorRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "commitSeq": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Domain_Revision"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "mutationId",
+          "status",
+          "entity",
+          "error",
+          "commitSeq"
+        ],
+        "additionalProperties": true
+      },
+      "Sync_Workspace": {
+        "type": "object",
+        "properties": {
+          "workspaceId": {
+            "$ref": "#/components/schemas/Domain_Uuid"
+          },
+          "generation": {
+            "$ref": "#/components/schemas/Domain_Uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "headSeq": {
+            "$ref": "#/components/schemas/Domain_Revision"
+          },
+          "supportedEntityTypes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "minItems": 1,
+            "maxItems": 100,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "workspaceId",
+          "generation",
+          "name",
+          "headSeq",
+          "supportedEntityTypes"
+        ],
+        "additionalProperties": true
+      },
+      "Sync_CapabilitiesResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "apiVersion": {
+                "$ref": "#/components/schemas/Domain_Version"
+              },
+              "entityTypes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "minItems": 1,
+                "maxItems": 100,
+                "uniqueItems": true
+              },
+              "algorithmProfileIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "minItems": 1,
+                "maxItems": 20,
+                "uniqueItems": true
+              },
+              "maxBatchItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "maxBodyBytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 262144
+              },
+              "changeRetentionDays": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3650
+              },
+              "snapshotLeaseSeconds": {
+                "type": "integer",
+                "minimum": 60,
+                "maximum": 3600
+              }
+            },
+            "required": [
+              "apiVersion",
+              "entityTypes",
+              "algorithmProfileIds",
+              "maxBatchItems",
+              "maxBodyBytes",
+              "changeRetentionDays",
+              "snapshotLeaseSeconds"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "additionalProperties": true
+      },
+      "Sync_CreateWorkspaceRequest": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/components/schemas/Domain_Uuid"
+          },
+          "workspaceId": {
+            "$ref": "#/components/schemas/Domain_Uuid"
+          },
+          "localGeneration": {
+            "$ref": "#/components/schemas/Domain_Uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "client": {
+            "$ref": "#/components/schemas/Sync_Client"
+          }
+        },
+        "required": [
+          "requestId",
+          "workspaceId",
+          "localGeneration",
+          "name",
+          "client"
+        ],
+        "additionalProperties": false
+      },
+      "Sync_WorkspaceResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Sync_Workspace"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "additionalProperties": true
+      },
+      "Sync_WorkspacesResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Sync_Workspace"
+                },
+                "minItems": 0,
+                "maxItems": 20,
+                "uniqueItems": false
+              }
+            },
+            "required": [
+              "items"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "additionalProperties": true
+      },
+      "Sync_PushRequest": {
+        "type": "object",
+        "properties": {
+          "generation": {
+            "$ref": "#/components/schemas/Domain_Uuid"
+          },
+          "client": {
+            "$ref": "#/components/schemas/Sync_Client"
+          },
+          "mutations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sync_Mutation"
+            },
+            "minItems": 1,
+            "maxItems": 100,
+            "uniqueItems": false
+          }
+        },
+        "required": [
+          "generation",
+          "client",
+          "mutations"
+        ],
+        "additionalProperties": false
+      },
+      "Sync_PushResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "generation": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "receipts": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Sync_Receipt"
+                },
+                "minItems": 1,
+                "maxItems": 100,
+                "uniqueItems": false
+              },
+              "headSeq": {
+                "$ref": "#/components/schemas/Domain_Revision"
+              }
+            },
+            "required": [
+              "generation",
+              "receipts",
+              "headSeq"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "additionalProperties": true
+      },
+      "Sync_ChangesResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "generation": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "changes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "seq": {
+                      "$ref": "#/components/schemas/Domain_Revision"
+                    },
+                    "record": {
+                      "$ref": "#/components/schemas/Domain_EntityRecordRead"
+                    }
+                  },
+                  "required": [
+                    "seq",
+                    "record"
+                  ],
+                  "additionalProperties": true
+                },
+                "minItems": 0,
+                "maxItems": 100,
+                "uniqueItems": false
+              },
+              "nextCursor": {
+                "$ref": "#/components/schemas/Domain_Cursor"
+              },
+              "complete": {
+                "type": "boolean"
+              },
+              "headSeq": {
+                "$ref": "#/components/schemas/Domain_Revision"
+              }
+            },
+            "required": [
+              "generation",
+              "changes",
+              "nextCursor",
+              "complete",
+              "headSeq"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "additionalProperties": true
+      },
+      "Sync_SnapshotRequest": {
+        "type": "object",
+        "properties": {
+          "generation": {
+            "$ref": "#/components/schemas/Domain_Uuid"
+          },
+          "requestId": {
+            "$ref": "#/components/schemas/Domain_Uuid"
+          },
+          "client": {
+            "$ref": "#/components/schemas/Sync_Client"
+          }
+        },
+        "required": [
+          "generation",
+          "requestId",
+          "client"
+        ],
+        "additionalProperties": false
+      },
+      "Sync_SnapshotResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "snapshotId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "generation": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "headSeq": {
+                "$ref": "#/components/schemas/Domain_Revision"
+              },
+              "expiresAt": {
+                "$ref": "#/components/schemas/Domain_Timestamp"
+              }
+            },
+            "required": [
+              "snapshotId",
+              "generation",
+              "headSeq",
+              "expiresAt"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "additionalProperties": true
+      },
+      "Sync_SnapshotPageResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "snapshotId": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "generation": {
+                "$ref": "#/components/schemas/Domain_Uuid"
+              },
+              "headSeq": {
+                "$ref": "#/components/schemas/Domain_Revision"
+              },
+              "records": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Domain_EntityRecordRead"
+                },
+                "minItems": 0,
+                "maxItems": 100,
+                "uniqueItems": false
+              },
+              "nextPageCursor": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Domain_Cursor"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "complete": {
+                "type": "boolean"
+              },
+              "nextSyncCursor": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Domain_Cursor"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "snapshotId",
+              "generation",
+              "headSeq",
+              "records",
+              "nextPageCursor",
+              "complete",
+              "nextSyncCursor"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "additionalProperties": true
+      },
+      "Sync_ReceiptsRequest": {
+        "type": "object",
+        "properties": {
+          "generation": {
+            "$ref": "#/components/schemas/Domain_Uuid"
+          },
+          "deviceId": {
+            "$ref": "#/components/schemas/Domain_Uuid"
+          },
+          "mutationIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Domain_Uuid"
+            },
+            "minItems": 1,
+            "maxItems": 100,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "generation",
+          "deviceId",
+          "mutationIds"
+        ],
+        "additionalProperties": false
+      },
+      "Sync_ReceiptsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "receipts": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Sync_Receipt"
+                },
+                "minItems": 0,
+                "maxItems": 100,
+                "uniqueItems": false
+              },
+              "unknownMutationIds": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Domain_Uuid"
+                },
+                "minItems": 0,
+                "maxItems": 100,
+                "uniqueItems": false
+              }
+            },
+            "required": [
+              "receipts",
+              "unknownMutationIds"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "additionalProperties": true
+      },
+      "Sync_ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/Domain_ErrorRead"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": true
+      }
+    }
+  }
+}

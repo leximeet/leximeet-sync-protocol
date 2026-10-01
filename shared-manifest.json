@@ -1,0 +1,10 @@
+{
+  "domainAuthority": "leximeet-sync-protocol",
+  "apiVersion": "1.0.0",
+  "sha256": {
+    "schemas/domain.v1.schema.json": "a30e2a62028706177e5d544142b1e2e443f0b8fdd16cc1bf5b0a0f6a0f411ca6",
+    "profiles/fsrs6-v1.json": "d84d325c46d2a4b50a3aa527969303bec6ac03b31e0f80199e7e23f49aec1af9",
+    "fixtures/fsrs-golden.json": "078fcaa2da81e7165e65157ff97f64c6aadbdce3923e6cb3697cf0ce2b4904a5",
+    "fixtures/semantics.json": "78510348489d4a1e97763f91e5ff6872bf608b7e2438580955ef8939369a88f5"
+  }
+}

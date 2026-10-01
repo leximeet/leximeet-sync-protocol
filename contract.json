@@ -1,0 +1,9 @@
+{
+  "apiVersion": "1.0.0",
+  "packageVersion": "1.0.0-rc.1",
+  "status": "design-candidate",
+  "runtimeImplemented": false,
+  "transport": "https-json",
+  "domainAuthority": "leximeet-sync-protocol",
+  "domainSha256": "a30e2a62028706177e5d544142b1e2e443f0b8fdd16cc1bf5b0a0f6a0f411ca6"
+}

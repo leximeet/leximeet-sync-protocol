@@ -1,0 +1,1160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://leximeet.github.io/contracts/sync-api.v1.schema.json",
+  "title": "云端 Sync API 1.0.0 设计合同",
+  "$defs": {
+    "Client": {
+      "type": "object",
+      "properties": {
+        "deviceId": {
+          "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+        },
+        "clientKind": {
+          "type": "string",
+          "enum": [
+            "desktop",
+            "browser"
+          ]
+        },
+        "apiVersion": {
+          "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Version"
+        },
+        "supportedEntityTypes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "word",
+              "notebook",
+              "tag",
+              "studyPlan",
+              "encounter",
+              "review",
+              "practice",
+              "retraction"
+            ]
+          },
+          "minItems": 8,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "algorithmProfileIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "minItems": 1,
+          "maxItems": 20,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "deviceId",
+        "clientKind",
+        "apiVersion",
+        "supportedEntityTypes",
+        "algorithmProfileIds"
+      ],
+      "additionalProperties": false
+    },
+    "Mutation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "mutationId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "entityType": {
+              "const": "word"
+            },
+            "entityId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/WordKey"
+            },
+            "operation": {
+              "const": "create"
+            },
+            "baseRevision": {
+              "const": "0"
+            },
+            "data": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/WordData"
+            }
+          },
+          "required": [
+            "mutationId",
+            "entityType",
+            "entityId",
+            "operation",
+            "baseRevision",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mutationId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "entityType": {
+              "const": "word"
+            },
+            "entityId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/WordKey"
+            },
+            "operation": {
+              "const": "patch"
+            },
+            "baseRevision": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Revision"
+            },
+            "data": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/WordPatch"
+            }
+          },
+          "required": [
+            "mutationId",
+            "entityType",
+            "entityId",
+            "operation",
+            "baseRevision",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mutationId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "entityType": {
+              "const": "word"
+            },
+            "entityId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/WordKey"
+            },
+            "operation": {
+              "const": "delete"
+            },
+            "baseRevision": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Revision"
+            }
+          },
+          "required": [
+            "mutationId",
+            "entityType",
+            "entityId",
+            "operation",
+            "baseRevision"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mutationId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "entityType": {
+              "const": "word"
+            },
+            "entityId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/WordKey"
+            },
+            "operation": {
+              "const": "restore"
+            },
+            "baseRevision": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Revision"
+            }
+          },
+          "required": [
+            "mutationId",
+            "entityType",
+            "entityId",
+            "operation",
+            "baseRevision"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mutationId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "entityType": {
+              "const": "notebook"
+            },
+            "entityId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "operation": {
+              "const": "create"
+            },
+            "baseRevision": {
+              "const": "0"
+            },
+            "data": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/NotebookData"
+            }
+          },
+          "required": [
+            "mutationId",
+            "entityType",
+            "entityId",
+            "operation",
+            "baseRevision",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mutationId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "entityType": {
+              "const": "notebook"
+            },
+            "entityId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "operation": {
+              "const": "patch"
+            },
+            "baseRevision": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Revision"
+            },
+            "data": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/NotebookPatch"
+            }
+          },
+          "required": [
+            "mutationId",
+            "entityType",
+            "entityId",
+            "operation",
+            "baseRevision",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mutationId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "entityType": {
+              "const": "notebook"
+            },
+            "entityId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "operation": {
+              "const": "delete"
+            },
+            "baseRevision": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Revision"
+            }
+          },
+          "required": [
+            "mutationId",
+            "entityType",
+            "entityId",
+            "operation",
+            "baseRevision"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mutationId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "entityType": {
+              "const": "notebook"
+            },
+            "entityId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "operation": {
+              "const": "restore"
+            },
+            "baseRevision": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Revision"
+            }
+          },
+          "required": [
+            "mutationId",
+            "entityType",
+            "entityId",
+            "operation",
+            "baseRevision"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mutationId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "entityType": {
+              "const": "tag"
+            },
+            "entityId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "operation": {
+              "const": "create"
+            },
+            "baseRevision": {
+              "const": "0"
+            },
+            "data": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/TagData"
+            }
+          },
+          "required": [
+            "mutationId",
+            "entityType",
+            "entityId",
+            "operation",
+            "baseRevision",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mutationId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "entityType": {
+              "const": "tag"
+            },
+            "entityId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "operation": {
+              "const": "patch"
+            },
+            "baseRevision": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Revision"
+            },
+            "data": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/TagPatch"
+            }
+          },
+          "required": [
+            "mutationId",
+            "entityType",
+            "entityId",
+            "operation",
+            "baseRevision",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mutationId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "entityType": {
+              "const": "tag"
+            },
+            "entityId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "operation": {
+              "const": "delete"
+            },
+            "baseRevision": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Revision"
+            }
+          },
+          "required": [
+            "mutationId",
+            "entityType",
+            "entityId",
+            "operation",
+            "baseRevision"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mutationId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "entityType": {
+              "const": "tag"
+            },
+            "entityId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "operation": {
+              "const": "restore"
+            },
+            "baseRevision": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Revision"
+            }
+          },
+          "required": [
+            "mutationId",
+            "entityType",
+            "entityId",
+            "operation",
+            "baseRevision"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mutationId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "entityType": {
+              "const": "studyPlan"
+            },
+            "entityId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "operation": {
+              "const": "create"
+            },
+            "baseRevision": {
+              "const": "0"
+            },
+            "data": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/StudyPlanData"
+            }
+          },
+          "required": [
+            "mutationId",
+            "entityType",
+            "entityId",
+            "operation",
+            "baseRevision",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mutationId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "entityType": {
+              "const": "studyPlan"
+            },
+            "entityId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "operation": {
+              "const": "patch"
+            },
+            "baseRevision": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Revision"
+            },
+            "data": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/StudyPlanPatch"
+            }
+          },
+          "required": [
+            "mutationId",
+            "entityType",
+            "entityId",
+            "operation",
+            "baseRevision",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mutationId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "entityType": {
+              "const": "encounter"
+            },
+            "entityId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "operation": {
+              "const": "append"
+            },
+            "baseRevision": {
+              "const": "0"
+            },
+            "data": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/EncounterData"
+            }
+          },
+          "required": [
+            "mutationId",
+            "entityType",
+            "entityId",
+            "operation",
+            "baseRevision",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mutationId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "entityType": {
+              "const": "review"
+            },
+            "entityId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "operation": {
+              "const": "append"
+            },
+            "baseRevision": {
+              "const": "0"
+            },
+            "data": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/ReviewData"
+            }
+          },
+          "required": [
+            "mutationId",
+            "entityType",
+            "entityId",
+            "operation",
+            "baseRevision",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mutationId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "entityType": {
+              "const": "practice"
+            },
+            "entityId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "operation": {
+              "const": "append"
+            },
+            "baseRevision": {
+              "const": "0"
+            },
+            "data": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/PracticeData"
+            }
+          },
+          "required": [
+            "mutationId",
+            "entityType",
+            "entityId",
+            "operation",
+            "baseRevision",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mutationId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "entityType": {
+              "const": "retraction"
+            },
+            "entityId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "operation": {
+              "const": "append"
+            },
+            "baseRevision": {
+              "const": "0"
+            },
+            "data": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/RetractionData"
+            }
+          },
+          "required": [
+            "mutationId",
+            "entityType",
+            "entityId",
+            "operation",
+            "baseRevision",
+            "data"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Receipt": {
+      "type": "object",
+      "properties": {
+        "mutationId": {
+          "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "applied",
+            "duplicate",
+            "conflict",
+            "rejected"
+          ]
+        },
+        "entity": {
+          "anyOf": [
+            {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/EntityRecordRead"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/ErrorRead"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "commitSeq": {
+          "anyOf": [
+            {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "mutationId",
+        "status",
+        "entity",
+        "error",
+        "commitSeq"
+      ],
+      "additionalProperties": true
+    },
+    "Workspace": {
+      "type": "object",
+      "properties": {
+        "workspaceId": {
+          "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+        },
+        "generation": {
+          "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "headSeq": {
+          "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Revision"
+        },
+        "supportedEntityTypes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "workspaceId",
+        "generation",
+        "name",
+        "headSeq",
+        "supportedEntityTypes"
+      ],
+      "additionalProperties": true
+    },
+    "CapabilitiesResponse": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "apiVersion": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Version"
+            },
+            "entityTypes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "uniqueItems": true
+            },
+            "algorithmProfileIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "minItems": 1,
+              "maxItems": 20,
+              "uniqueItems": true
+            },
+            "maxBatchItems": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "maxBodyBytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 262144
+            },
+            "changeRetentionDays": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3650
+            },
+            "snapshotLeaseSeconds": {
+              "type": "integer",
+              "minimum": 60,
+              "maximum": 3600
+            }
+          },
+          "required": [
+            "apiVersion",
+            "entityTypes",
+            "algorithmProfileIds",
+            "maxBatchItems",
+            "maxBodyBytes",
+            "changeRetentionDays",
+            "snapshotLeaseSeconds"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "additionalProperties": true
+    },
+    "CreateWorkspaceRequest": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+        },
+        "workspaceId": {
+          "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+        },
+        "localGeneration": {
+          "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "client": {
+          "$ref": "#/$defs/Client"
+        }
+      },
+      "required": [
+        "requestId",
+        "workspaceId",
+        "localGeneration",
+        "name",
+        "client"
+      ],
+      "additionalProperties": false
+    },
+    "WorkspaceResponse": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/Workspace"
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "additionalProperties": true
+    },
+    "WorkspacesResponse": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Workspace"
+              },
+              "minItems": 0,
+              "maxItems": 20,
+              "uniqueItems": false
+            }
+          },
+          "required": [
+            "items"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "additionalProperties": true
+    },
+    "PushRequest": {
+      "type": "object",
+      "properties": {
+        "generation": {
+          "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+        },
+        "client": {
+          "$ref": "#/$defs/Client"
+        },
+        "mutations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Mutation"
+          },
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": false
+        }
+      },
+      "required": [
+        "generation",
+        "client",
+        "mutations"
+      ],
+      "additionalProperties": false
+    },
+    "PushResponse": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "generation": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "receipts": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Receipt"
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "uniqueItems": false
+            },
+            "headSeq": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Revision"
+            }
+          },
+          "required": [
+            "generation",
+            "receipts",
+            "headSeq"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "additionalProperties": true
+    },
+    "ChangesResponse": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "generation": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "changes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "seq": {
+                    "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Revision"
+                  },
+                  "record": {
+                    "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/EntityRecordRead"
+                  }
+                },
+                "required": [
+                  "seq",
+                  "record"
+                ],
+                "additionalProperties": true
+              },
+              "minItems": 0,
+              "maxItems": 100,
+              "uniqueItems": false
+            },
+            "nextCursor": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Cursor"
+            },
+            "complete": {
+              "type": "boolean"
+            },
+            "headSeq": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Revision"
+            }
+          },
+          "required": [
+            "generation",
+            "changes",
+            "nextCursor",
+            "complete",
+            "headSeq"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "additionalProperties": true
+    },
+    "SnapshotRequest": {
+      "type": "object",
+      "properties": {
+        "generation": {
+          "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+        },
+        "requestId": {
+          "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+        },
+        "client": {
+          "$ref": "#/$defs/Client"
+        }
+      },
+      "required": [
+        "generation",
+        "requestId",
+        "client"
+      ],
+      "additionalProperties": false
+    },
+    "SnapshotResponse": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "snapshotId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "generation": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "headSeq": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Revision"
+            },
+            "expiresAt": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Timestamp"
+            }
+          },
+          "required": [
+            "snapshotId",
+            "generation",
+            "headSeq",
+            "expiresAt"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "additionalProperties": true
+    },
+    "SnapshotPageResponse": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "snapshotId": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "generation": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+            },
+            "headSeq": {
+              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Revision"
+            },
+            "records": {
+              "type": "array",
+              "items": {
+                "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/EntityRecordRead"
+              },
+              "minItems": 0,
+              "maxItems": 100,
+              "uniqueItems": false
+            },
+            "nextPageCursor": {
+              "anyOf": [
+                {
+                  "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Cursor"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "complete": {
+              "type": "boolean"
+            },
+            "nextSyncCursor": {
+              "anyOf": [
+                {
+                  "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Cursor"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "snapshotId",
+            "generation",
+            "headSeq",
+            "records",
+            "nextPageCursor",
+            "complete",
+            "nextSyncCursor"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "additionalProperties": true
+    },
+    "ReceiptsRequest": {
+      "type": "object",
+      "properties": {
+        "generation": {
+          "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+        },
+        "deviceId": {
+          "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+        },
+        "mutationIds": {
+          "type": "array",
+          "items": {
+            "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+          },
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "generation",
+        "deviceId",
+        "mutationIds"
+      ],
+      "additionalProperties": false
+    },
+    "ReceiptsResponse": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "receipts": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Receipt"
+              },
+              "minItems": 0,
+              "maxItems": 100,
+              "uniqueItems": false
+            },
+            "unknownMutationIds": {
+              "type": "array",
+              "items": {
+                "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
+              },
+              "minItems": 0,
+              "maxItems": 100,
+              "uniqueItems": false
+            }
+          },
+          "required": [
+            "receipts",
+            "unknownMutationIds"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "additionalProperties": true
+    },
+    "ErrorResponse": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/ErrorRead"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": true
+    }
+  }
+}
