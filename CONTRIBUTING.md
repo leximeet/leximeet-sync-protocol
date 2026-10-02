@@ -1,5 +1,12 @@
-# 维护合同
+# 贡献与本地验证
 
-先阅读 [兼容与迭代](docs/兼容与迭代.md)。修改必须同时更新机器 Schema、语义说明、正反样例和 CHANGELOG；新增能力需要真实消费端测试。共享模型先在 Sync 仓修改，再同步同哈希快照到本机仓。运行 `npm ci --ignore-scripts` 和 `npm run verify`。参考测试不代替真实集成验收，不能放宽 Schema 使旧无效数据悄悄合法。禁止在公开记录放私人语境、凭据、本地历史或部署内部信息。
+先阅读 [版本与兼容](docs/兼容与迭代.md) 和 [实现与验收](docs/实现与验收.md)。业务合同优先于框架和内部数据库形状，公开文档使用中文，标识符使用稳定英文。
 
-本地提交前提供中文 git-commit-message.txt；提交显式路径，禁止提交 node_modules 或个人测试库。发布、推送、PR 均需仓库所有者明确授权。
+```sh
+npm ci --ignore-scripts
+npm run verify
+```
+
+需要 Node.js 22.12+。开发依赖只用于验证，不是消费端运行时依赖；未提供服务、SDK 或生产同步引擎。修改共享模型时同步本机仓快照并核对 shared-manifest.json；修改结果必须更新正反样例、参考行为、CHANGELOG。新增规则不可沿用原 profile 名称改变语义。
+
+不要提交账号、token、个人学习记录、绝对私有路径、过程讨论、截图证据或恢复归档。真实联合测试使用独立资料与进程；通过本仓测试不能替代 Native Host、IndexedDB/SQLite/MySQL 事务和 UI 验收。

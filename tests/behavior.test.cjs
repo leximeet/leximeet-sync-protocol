@@ -21,7 +21,7 @@ test('公共词身份取 entryId，不因归一化查词折叠大小写身份', 
 test('自定义词不因 headword 相同而自动成为同一词', () => {
   assert.notEqual(R.wordKey({kind:'custom',customId:'1',headword:'example'}),R.wordKey({kind:'custom',customId:'2',headword:'example'}));
 });
-test('完成规则来自事实当时的 policy，again 从不完成', () => {
+test('旧调度历史：完成规则来自事实当时的 policy，again 从不完成', () => {
   assert.equal(R.completion('normal','hard'),false);
   assert.equal(R.completion('lenient','hard'),true);
   assert.equal(R.completion('strict','good'),false);
@@ -46,7 +46,7 @@ test('JCS 摘要独立于对象字段顺序，拒绝无效 Unicode 与非有限�
   assert.throws(() => R.canonical('\ud800'),fail('INVALID_UNICODE'));
   assert.throws(() => R.canonical(NaN),fail('INVALID_NUMBER'));
 });
-test('同次评价按日和词去重，撤销后从有效事实重新统计', () => {
+test('旧调度历史：同次评价按日和词去重，撤销后从有效事实重新统计', () => {
   const word={kind:'dictionary',entryId:'word-a',release:'0.0.3'};
   const make=(id,day) => ({entityType:'review',entityId:id,data:{word,studyDay:day,completed:true,occurredAt:'2026-10-01T00:00:00.000Z'}});
   const records=[make('a','2026-10-01'),make('b','2026-10-01'),make('c','2026-10-02')];
@@ -60,7 +60,7 @@ test('相同毫秒的事实以 eventId 决定重放顺序，撤销保留原始�
   records.push({entityType:'retraction',entityId:'undo-a',data:{targetType:'review',targetId:'a'}});
   assert.equal(R.activeReviews(records)[0].data.occurredAt,'2026-10-01T00:00:00.000Z');
 });
-test('同词同日 new/review 合流，不重复消耗两个完成名额', () => {
+test('旧调度历史：同词同日 new/review 合流，不重复消耗两个完成名额', () => {
   const make=(id,word,kind) => ({entityType:'review',entityId:id,data:{word:{kind:'dictionary',entryId:word},kind,studyDay:'2026-10-01',completed:true,occurredAt:'2026-10-01T00:00:00.000Z'}});
   const records=[make('a','one','new'),make('b','one','review'),make('c','two','review')];
   assert.deepEqual(R.completionSummary(records),{completed:2,new:1,review:1});
@@ -190,7 +190,7 @@ test('脱离默认阻止未知操作，明确保留时不自动向新活动库�
   assert.throws(() => R.detach(['unknown'],'require-empty'),fail('PENDING_OPERATIONS'));
   assert.deepEqual(R.detach(['unknown'],'retain-for-manual-recovery'),{retained:['unknown'],autoReplay:false});
 });
-test('同一评价的 completed、学习日与算法 profile 都需要语义验证', () => {
+test('旧调度历史：同一评价的 completed、学习日与算法 profile 都需要语义验证', () => {
   const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'../fixtures/semantics.json'),'utf8')).review;
   R.validateFact('review',fixture);
   assert.throws(() => R.validateFact('review',{...fixture,completed:false}),fail('INVALID_COMPLETION'));

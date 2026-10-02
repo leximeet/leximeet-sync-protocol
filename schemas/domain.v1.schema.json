@@ -199,7 +199,8 @@
           "type": "boolean"
         },
         "manualMastered": {
-          "type": "boolean"
+          "const": false,
+          "description": "兼容占位；新规则的熟悉状态只能从学习事实投影，旧标记保存在迁移归档。"
         },
         "notebookIds": {
           "type": "array",
@@ -278,8 +279,21 @@
     "StudyPlanData": {
       "type": "object",
       "properties": {
+        "planId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "goal": {
           "$ref": "#/$defs/Goal"
+        },
+        "active": {
+          "type": "boolean"
         },
         "dailyNew": {
           "type": "integer",
@@ -292,39 +306,27 @@
           "maximum": 500
         },
         "startedOn": {
-          "$ref": "#/$defs/Day"
-        },
-        "timeZone": {
-          "$ref": "#/$defs/TimeZone"
-        },
-        "reminderTime": {
           "anyOf": [
             {
-              "type": "string",
-              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+              "$ref": "#/$defs/Day"
             },
             {
               "type": "null"
             }
           ]
         },
-        "completionPolicy": {
-          "type": "string",
-          "enum": [
-            "lenient",
-            "normal",
-            "strict"
-          ]
+        "timeZone": {
+          "$ref": "#/$defs/TimeZone"
         }
       },
       "required": [
+        "planId",
         "goal",
+        "active",
         "dailyNew",
         "dailyReview",
         "startedOn",
-        "timeZone",
-        "reminderTime",
-        "completionPolicy"
+        "timeZone"
       ],
       "additionalProperties": false
     },
@@ -334,12 +336,12 @@
         "start": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 7999
+          "maximum": 40000
         },
         "end": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 8000
+          "maximum": 40000
         }
       },
       "required": [
@@ -362,12 +364,12 @@
         "originalSentence": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 4000
+          "maxLength": 20000
         },
         "savedExcerpt": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 4000
+          "maxLength": 20000
         },
         "occurrenceRanges": {
           "type": "array",
@@ -410,18 +412,34 @@
         "source": {
           "type": "object",
           "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "web",
+                "manual",
+                "clipboard"
+              ]
+            },
             "title": {
               "type": "string",
               "minLength": 0,
               "maxLength": 300
             },
             "url": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 2000
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
           },
           "required": [
+            "kind",
             "title",
             "url"
           ],
@@ -435,6 +453,13 @@
         },
         "origin": {
           "$ref": "#/$defs/Origin"
+        },
+        "collectionIntent": {
+          "type": "string",
+          "enum": [
+            "collect",
+            "context-only"
+          ]
         }
       },
       "required": [
@@ -448,7 +473,8 @@
         "source",
         "timeZone",
         "occurredAt",
-        "origin"
+        "origin",
+        "collectionIntent"
       ],
       "additionalProperties": false
     },
@@ -463,7 +489,8 @@
           "enum": [
             "new",
             "review"
-          ]
+          ],
+          "description": "仅在旧记录确实保存时携带，不补造历史；不参与 v2 完成数。"
         },
         "rating": {
           "type": "string",
@@ -475,13 +502,17 @@
           ]
         },
         "algorithmProfileId": {
-          "const": "leximeet.fsrs6/1"
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
         },
         "timeZone": {
-          "$ref": "#/$defs/TimeZone"
+          "$ref": "#/$defs/TimeZone",
+          "description": "仅在旧记录确实保存时携带，不补造历史；不参与 v2 完成数。"
         },
         "studyDay": {
-          "$ref": "#/$defs/Day"
+          "$ref": "#/$defs/Day",
+          "description": "仅在旧记录确实保存时携带，不补造历史；不参与 v2 完成数。"
         },
         "completionPolicy": {
           "type": "string",
@@ -489,10 +520,12 @@
             "lenient",
             "normal",
             "strict"
-          ]
+          ],
+          "description": "仅在旧记录确实保存时携带，不补造历史；不参与 v2 完成数。"
         },
         "completed": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "仅在旧记录确实保存时携带，不补造历史；不参与 v2 完成数。"
         },
         "initialDueAt": {
           "$ref": "#/$defs/Timestamp"
@@ -502,32 +535,32 @@
         },
         "origin": {
           "$ref": "#/$defs/Origin"
+        },
+        "purpose": {
+          "const": "legacy-scheduler"
         }
       },
       "required": [
         "word",
-        "kind",
         "rating",
         "algorithmProfileId",
-        "timeZone",
-        "studyDay",
-        "completionPolicy",
-        "completed",
         "initialDueAt",
         "occurredAt",
-        "origin"
+        "origin",
+        "purpose"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "description": "仅导入切换规则前、没有 v2 practice 来源的历史调度事实；不参与 v2 完成数。未知 profile 必须隔离。"
     },
     "PracticeMode": {
       "type": "string",
       "enum": [
+        "word-list",
         "meaning-choice",
-        "word-choice",
-        "listening",
-        "cloze",
         "copy",
-        "recall"
+        "recall",
+        "listening",
+        "cloze"
       ]
     },
     "PracticeData": {
@@ -536,33 +569,117 @@
         "word": {
           "$ref": "#/$defs/WordRef"
         },
+        "attemptId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "questionId": {
+          "$ref": "#/$defs/Uuid"
+        },
         "mode": {
           "$ref": "#/$defs/PracticeMode"
         },
+        "signal": {
+          "type": "string",
+          "enum": [
+            "answer",
+            "familiar",
+            "unfamiliar",
+            "reveal"
+          ]
+        },
         "correct": {
           "type": "boolean"
+        },
+        "assisted": {
+          "type": "boolean"
+        },
+        "ruleVersion": {
+          "const": "leximeet.learning/2"
+        },
+        "algorithmProfileId": {
+          "const": "leximeet.fsrs6/1"
+        },
+        "mergeProfileId": {
+          "const": "leximeet.learning-sync/1"
+        },
+        "deviceSeq": {
+          "$ref": "#/$defs/Revision"
+        },
+        "logicalClock": {
+          "$ref": "#/$defs/Revision"
+        },
+        "timeZone": {
+          "$ref": "#/$defs/TimeZone"
+        },
+        "studyDay": {
+          "$ref": "#/$defs/Day"
+        },
+        "occurredAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "initialDueAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "practice",
+            "notification"
+          ]
         },
         "durationMs": {
           "type": "integer",
           "minimum": 0,
           "maximum": 3600000
         },
-        "occurredAt": {
-          "$ref": "#/$defs/Timestamp"
-        },
-        "origin": {
-          "$ref": "#/$defs/Origin"
+        "evidence": {
+          "type": "object",
+          "properties": {
+            "questionDigest": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "answerDigest": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "judgeVersion": {
+              "const": "leximeet.judge/1"
+            }
+          },
+          "required": [
+            "questionDigest",
+            "answerDigest",
+            "judgeVersion"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
         "word",
+        "attemptId",
+        "questionId",
         "mode",
+        "signal",
         "correct",
-        "durationMs",
+        "assisted",
+        "ruleVersion",
+        "algorithmProfileId",
+        "mergeProfileId",
+        "deviceSeq",
+        "logicalClock",
+        "timeZone",
+        "studyDay",
         "occurredAt",
-        "origin"
+        "initialDueAt",
+        "origin",
+        "source",
+        "durationMs",
+        "evidence"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "description": "entityId 即稳定 submissionId；correct/assisted 由可信本地学习服务产生，不接受 UI 自报。云同步传输事实，不能上传最终分数/FSRS 卡片。"
     },
     "RetractionData": {
       "type": "object",
@@ -607,9 +724,6 @@
           "maxLength": 20000
         },
         "collected": {
-          "type": "boolean"
-        },
-        "manualMastered": {
           "type": "boolean"
         },
         "notebookIds": {
@@ -677,8 +791,21 @@
     "StudyPlanPatch": {
       "type": "object",
       "properties": {
+        "planId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "goal": {
           "$ref": "#/$defs/Goal"
+        },
+        "active": {
+          "type": "boolean"
         },
         "dailyNew": {
           "type": "integer",
@@ -691,29 +818,17 @@
           "maximum": 500
         },
         "startedOn": {
-          "$ref": "#/$defs/Day"
-        },
-        "timeZone": {
-          "$ref": "#/$defs/TimeZone"
-        },
-        "reminderTime": {
           "anyOf": [
             {
-              "type": "string",
-              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+              "$ref": "#/$defs/Day"
             },
             {
               "type": "null"
             }
           ]
         },
-        "completionPolicy": {
-          "type": "string",
-          "enum": [
-            "lenient",
-            "normal",
-            "strict"
-          ]
+        "timeZone": {
+          "$ref": "#/$defs/TimeZone"
         }
       },
       "required": [],
@@ -1379,6 +1494,146 @@
       ],
       "additionalProperties": false
     },
+    "LearningProjection": {
+      "type": "object",
+      "properties": {
+        "ruleVersion": {
+          "const": "leximeet.learning/2"
+        },
+        "mergeProfileId": {
+          "const": "leximeet.learning-sync/1"
+        },
+        "word": {
+          "$ref": "#/$defs/WordRef"
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "new",
+            "learning",
+            "review",
+            "mastered"
+          ]
+        },
+        "unfamiliar": {
+          "type": "boolean"
+        },
+        "startedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "graduatedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "graduatedDay": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Day"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewEligibleAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "firstRecallDueAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "masteryCycleAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "nextDecayAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "automaticDueAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "asOf": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "historyHash": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "revision": {
+          "$ref": "#/$defs/Revision"
+        }
+      },
+      "required": [
+        "ruleVersion",
+        "mergeProfileId",
+        "word",
+        "score",
+        "status",
+        "unfamiliar",
+        "startedAt",
+        "graduatedAt",
+        "graduatedDay",
+        "reviewEligibleAt",
+        "firstRecallDueAt",
+        "masteryCycleAt",
+        "nextDecayAt",
+        "automaticDueAt",
+        "asOf",
+        "historyHash",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
     "UuidRead": {
       "type": "string",
       "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
@@ -1575,7 +1830,8 @@
           "type": "boolean"
         },
         "manualMastered": {
-          "type": "boolean"
+          "const": false,
+          "description": "兼容占位；新规则的熟悉状态只能从学习事实投影，旧标记保存在迁移归档。"
         },
         "notebookIds": {
           "type": "array",
@@ -1654,8 +1910,21 @@
     "StudyPlanDataRead": {
       "type": "object",
       "properties": {
+        "planId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UuidRead"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "goal": {
           "$ref": "#/$defs/GoalRead"
+        },
+        "active": {
+          "type": "boolean"
         },
         "dailyNew": {
           "type": "integer",
@@ -1668,39 +1937,27 @@
           "maximum": 500
         },
         "startedOn": {
-          "$ref": "#/$defs/DayRead"
-        },
-        "timeZone": {
-          "$ref": "#/$defs/TimeZoneRead"
-        },
-        "reminderTime": {
           "anyOf": [
             {
-              "type": "string",
-              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+              "$ref": "#/$defs/DayRead"
             },
             {
               "type": "null"
             }
           ]
         },
-        "completionPolicy": {
-          "type": "string",
-          "enum": [
-            "lenient",
-            "normal",
-            "strict"
-          ]
+        "timeZone": {
+          "$ref": "#/$defs/TimeZoneRead"
         }
       },
       "required": [
+        "planId",
         "goal",
+        "active",
         "dailyNew",
         "dailyReview",
         "startedOn",
-        "timeZone",
-        "reminderTime",
-        "completionPolicy"
+        "timeZone"
       ],
       "additionalProperties": true
     },
@@ -1710,12 +1967,12 @@
         "start": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 7999
+          "maximum": 40000
         },
         "end": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 8000
+          "maximum": 40000
         }
       },
       "required": [
@@ -1738,12 +1995,12 @@
         "originalSentence": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 4000
+          "maxLength": 20000
         },
         "savedExcerpt": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 4000
+          "maxLength": 20000
         },
         "occurrenceRanges": {
           "type": "array",
@@ -1786,18 +2043,34 @@
         "source": {
           "type": "object",
           "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "web",
+                "manual",
+                "clipboard"
+              ]
+            },
             "title": {
               "type": "string",
               "minLength": 0,
               "maxLength": 300
             },
             "url": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 2000
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
           },
           "required": [
+            "kind",
             "title",
             "url"
           ],
@@ -1811,6 +2084,13 @@
         },
         "origin": {
           "$ref": "#/$defs/OriginRead"
+        },
+        "collectionIntent": {
+          "type": "string",
+          "enum": [
+            "collect",
+            "context-only"
+          ]
         }
       },
       "required": [
@@ -1824,7 +2104,8 @@
         "source",
         "timeZone",
         "occurredAt",
-        "origin"
+        "origin",
+        "collectionIntent"
       ],
       "additionalProperties": true
     },
@@ -1839,7 +2120,8 @@
           "enum": [
             "new",
             "review"
-          ]
+          ],
+          "description": "仅在旧记录确实保存时携带，不补造历史；不参与 v2 完成数。"
         },
         "rating": {
           "type": "string",
@@ -1851,13 +2133,17 @@
           ]
         },
         "algorithmProfileId": {
-          "const": "leximeet.fsrs6/1"
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
         },
         "timeZone": {
-          "$ref": "#/$defs/TimeZoneRead"
+          "$ref": "#/$defs/TimeZoneRead",
+          "description": "仅在旧记录确实保存时携带，不补造历史；不参与 v2 完成数。"
         },
         "studyDay": {
-          "$ref": "#/$defs/DayRead"
+          "$ref": "#/$defs/DayRead",
+          "description": "仅在旧记录确实保存时携带，不补造历史；不参与 v2 完成数。"
         },
         "completionPolicy": {
           "type": "string",
@@ -1865,10 +2151,12 @@
             "lenient",
             "normal",
             "strict"
-          ]
+          ],
+          "description": "仅在旧记录确实保存时携带，不补造历史；不参与 v2 完成数。"
         },
         "completed": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "仅在旧记录确实保存时携带，不补造历史；不参与 v2 完成数。"
         },
         "initialDueAt": {
           "$ref": "#/$defs/TimestampRead"
@@ -1878,32 +2166,32 @@
         },
         "origin": {
           "$ref": "#/$defs/OriginRead"
+        },
+        "purpose": {
+          "const": "legacy-scheduler"
         }
       },
       "required": [
         "word",
-        "kind",
         "rating",
         "algorithmProfileId",
-        "timeZone",
-        "studyDay",
-        "completionPolicy",
-        "completed",
         "initialDueAt",
         "occurredAt",
-        "origin"
+        "origin",
+        "purpose"
       ],
-      "additionalProperties": true
+      "additionalProperties": true,
+      "description": "仅导入切换规则前、没有 v2 practice 来源的历史调度事实；不参与 v2 完成数。未知 profile 必须隔离。"
     },
     "PracticeModeRead": {
       "type": "string",
       "enum": [
+        "word-list",
         "meaning-choice",
-        "word-choice",
-        "listening",
-        "cloze",
         "copy",
-        "recall"
+        "recall",
+        "listening",
+        "cloze"
       ]
     },
     "PracticeDataRead": {
@@ -1912,33 +2200,117 @@
         "word": {
           "$ref": "#/$defs/WordRefRead"
         },
+        "attemptId": {
+          "$ref": "#/$defs/UuidRead"
+        },
+        "questionId": {
+          "$ref": "#/$defs/UuidRead"
+        },
         "mode": {
           "$ref": "#/$defs/PracticeModeRead"
         },
+        "signal": {
+          "type": "string",
+          "enum": [
+            "answer",
+            "familiar",
+            "unfamiliar",
+            "reveal"
+          ]
+        },
         "correct": {
           "type": "boolean"
+        },
+        "assisted": {
+          "type": "boolean"
+        },
+        "ruleVersion": {
+          "const": "leximeet.learning/2"
+        },
+        "algorithmProfileId": {
+          "const": "leximeet.fsrs6/1"
+        },
+        "mergeProfileId": {
+          "const": "leximeet.learning-sync/1"
+        },
+        "deviceSeq": {
+          "$ref": "#/$defs/RevisionRead"
+        },
+        "logicalClock": {
+          "$ref": "#/$defs/RevisionRead"
+        },
+        "timeZone": {
+          "$ref": "#/$defs/TimeZoneRead"
+        },
+        "studyDay": {
+          "$ref": "#/$defs/DayRead"
+        },
+        "occurredAt": {
+          "$ref": "#/$defs/TimestampRead"
+        },
+        "initialDueAt": {
+          "$ref": "#/$defs/TimestampRead"
+        },
+        "origin": {
+          "$ref": "#/$defs/OriginRead"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "practice",
+            "notification"
+          ]
         },
         "durationMs": {
           "type": "integer",
           "minimum": 0,
           "maximum": 3600000
         },
-        "occurredAt": {
-          "$ref": "#/$defs/TimestampRead"
-        },
-        "origin": {
-          "$ref": "#/$defs/OriginRead"
+        "evidence": {
+          "type": "object",
+          "properties": {
+            "questionDigest": {
+              "$ref": "#/$defs/Sha256Read"
+            },
+            "answerDigest": {
+              "$ref": "#/$defs/Sha256Read"
+            },
+            "judgeVersion": {
+              "const": "leximeet.judge/1"
+            }
+          },
+          "required": [
+            "questionDigest",
+            "answerDigest",
+            "judgeVersion"
+          ],
+          "additionalProperties": true
         }
       },
       "required": [
         "word",
+        "attemptId",
+        "questionId",
         "mode",
+        "signal",
         "correct",
-        "durationMs",
+        "assisted",
+        "ruleVersion",
+        "algorithmProfileId",
+        "mergeProfileId",
+        "deviceSeq",
+        "logicalClock",
+        "timeZone",
+        "studyDay",
         "occurredAt",
-        "origin"
+        "initialDueAt",
+        "origin",
+        "source",
+        "durationMs",
+        "evidence"
       ],
-      "additionalProperties": true
+      "additionalProperties": true,
+      "description": "entityId 即稳定 submissionId；correct/assisted 由可信本地学习服务产生，不接受 UI 自报。云同步传输事实，不能上传最终分数/FSRS 卡片。"
     },
     "RetractionDataRead": {
       "type": "object",
@@ -1983,9 +2355,6 @@
           "maxLength": 20000
         },
         "collected": {
-          "type": "boolean"
-        },
-        "manualMastered": {
           "type": "boolean"
         },
         "notebookIds": {
@@ -2053,8 +2422,21 @@
     "StudyPlanPatchRead": {
       "type": "object",
       "properties": {
+        "planId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UuidRead"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "goal": {
           "$ref": "#/$defs/GoalRead"
+        },
+        "active": {
+          "type": "boolean"
         },
         "dailyNew": {
           "type": "integer",
@@ -2067,29 +2449,17 @@
           "maximum": 500
         },
         "startedOn": {
-          "$ref": "#/$defs/DayRead"
-        },
-        "timeZone": {
-          "$ref": "#/$defs/TimeZoneRead"
-        },
-        "reminderTime": {
           "anyOf": [
             {
-              "type": "string",
-              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+              "$ref": "#/$defs/DayRead"
             },
             {
               "type": "null"
             }
           ]
         },
-        "completionPolicy": {
-          "type": "string",
-          "enum": [
-            "lenient",
-            "normal",
-            "strict"
-          ]
+        "timeZone": {
+          "$ref": "#/$defs/TimeZoneRead"
         }
       },
       "required": [],
@@ -2752,6 +3122,146 @@
         "difficulty",
         "dueAt",
         "lastReviewAt"
+      ],
+      "additionalProperties": true
+    },
+    "LearningProjectionRead": {
+      "type": "object",
+      "properties": {
+        "ruleVersion": {
+          "const": "leximeet.learning/2"
+        },
+        "mergeProfileId": {
+          "const": "leximeet.learning-sync/1"
+        },
+        "word": {
+          "$ref": "#/$defs/WordRefRead"
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "new",
+            "learning",
+            "review",
+            "mastered"
+          ]
+        },
+        "unfamiliar": {
+          "type": "boolean"
+        },
+        "startedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimestampRead"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "graduatedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimestampRead"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "graduatedDay": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DayRead"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewEligibleAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimestampRead"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "firstRecallDueAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimestampRead"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "masteryCycleAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimestampRead"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "nextDecayAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimestampRead"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "automaticDueAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimestampRead"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "asOf": {
+          "$ref": "#/$defs/TimestampRead"
+        },
+        "historyHash": {
+          "$ref": "#/$defs/Sha256Read"
+        },
+        "revision": {
+          "$ref": "#/$defs/RevisionRead"
+        }
+      },
+      "required": [
+        "ruleVersion",
+        "mergeProfileId",
+        "word",
+        "score",
+        "status",
+        "unfamiliar",
+        "startedAt",
+        "graduatedAt",
+        "graduatedDay",
+        "reviewEligibleAt",
+        "firstRecallDueAt",
+        "masteryCycleAt",
+        "nextDecayAt",
+        "automaticDueAt",
+        "asOf",
+        "historyHash",
+        "revision"
       ],
       "additionalProperties": true
     }

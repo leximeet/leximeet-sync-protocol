@@ -48,6 +48,28 @@
           "minItems": 1,
           "maxItems": 20,
           "uniqueItems": true
+        },
+        "learningRuleVersions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "mergeProfileIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "uniqueItems": true
         }
       },
       "required": [
@@ -55,7 +77,9 @@
         "clientKind",
         "apiVersion",
         "supportedEntityTypes",
-        "algorithmProfileIds"
+        "algorithmProfileIds",
+        "learningRuleVersions",
+        "mergeProfileIds"
       ],
       "additionalProperties": false
     },
@@ -758,6 +782,33 @@
               "type": "integer",
               "minimum": 60,
               "maximum": 3600
+            },
+            "learningRuleVersions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "maxItems": 20,
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "mergeProfileIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "maxItems": 20,
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "contractVersion": {
+              "type": "string",
+              "pattern": "^1\\.[0-9]+\\.[0-9]+(-rc\\.[1-9][0-9]*)?$",
+              "maxLength": 40
             }
           },
           "required": [
@@ -767,7 +818,10 @@
             "maxBatchItems",
             "maxBodyBytes",
             "changeRetentionDays",
-            "snapshotLeaseSeconds"
+            "snapshotLeaseSeconds",
+            "learningRuleVersions",
+            "mergeProfileIds",
+            "contractVersion"
           ],
           "additionalProperties": true
         }

@@ -29,6 +29,7 @@ function wordKey(word) {
   if (word.kind === 'custom') return 'custom:' + word.customId;
   fail('UNKNOWN_WORD_KIND');
 }
+// 以下 completion/activeReviews 仅用于 legacy-scheduler 历史，不用于 v2 今日统计。
 function completion(policy, rating) {
   const choices = {lenient:['hard','good','easy'], normal:['good','easy'], strict:['easy']};
   if (!choices[policy]) fail('INVALID_COMPLETION_POLICY');
@@ -50,14 +51,16 @@ function validateRanges(text, ranges, surface) {
 function validateFact(type, data) {
   if (type === 'review') {
     if (data.algorithmProfileId !== 'leximeet.fsrs6/1') fail('UNSUPPORTED_ALGORITHM');
-    if (completion(data.completionPolicy,data.rating) !== data.completed) fail('INVALID_COMPLETION');
-    if (studyDay(data.occurredAt,data.timeZone) !== data.studyDay) fail('INVALID_STUDY_DAY');
+    if (data.completionPolicy !== undefined && data.completed !== undefined && completion(data.completionPolicy,data.rating) !== data.completed) fail('INVALID_COMPLETION');
+    if (data.timeZone !== undefined && data.studyDay !== undefined && studyDay(data.occurredAt,data.timeZone) !== data.studyDay) fail('INVALID_STUDY_DAY');
   }
   if (type === 'encounter') {
     validateRanges(data.originalSentence,data.occurrenceRanges,data.surface);
     validateRanges(data.savedExcerpt,data.excerptRanges,data.surface);
-    const url = new URL(data.source.url);
-    if (!['http:','https:'].includes(url.protocol) || url.username || url.password || url.hash) fail('INVALID_SOURCE_URL');
+    if (data.source.kind === 'web') {
+      const url = new URL(data.source.url);
+      if (!['http:','https:'].includes(url.protocol) || url.username || url.password || url.hash) fail('INVALID_SOURCE_URL');
+    } else if (data.source.url !== null) fail('INVALID_SOURCE_URL');
     studyDay(data.occurredAt,data.timeZone);
   }
   if (type === 'word' && data.word && wordKey(data.word) === '') fail('INVALID_WORD_KEY');

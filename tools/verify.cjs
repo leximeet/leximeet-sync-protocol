@@ -28,7 +28,9 @@ for (const file of schemas) {
 const config = read('contract.json');
 assert.equal(config.domainSha256, digest('schemas/domain.v1.schema.json'));
 assert.equal(config.apiVersion, '1.0.0');
-assert.equal(config.status, 'design-candidate');
+assert.equal(config.status, config.transport === 'https-json' ? 'advance-design-baseline' : 'implementation-baseline');
+assert.equal(config.packageVersion, '1.0.0-rc.2');
+assert.equal(config.jointAcceptancePassed, false);
 assert.equal(config.runtimeImplemented, false);
 const manifest = read('shared-manifest.json');
 for (const [name, hash] of Object.entries(manifest.sha256)) assert.equal(digest(name), hash, name + ' 与共享快照不一致');
@@ -36,7 +38,17 @@ const profile = read('profiles/fsrs6-v1.json');
 const golden = read('fixtures/fsrs-golden.json');
 const domain = read('schemas/domain.v1.schema.json');
 const semantics = read('fixtures/semantics.json');
-for (const [type, name] of [['review','ReviewData'],['encounter','EncounterData']]) {
+const learningProfile = read('profiles/learning-sync-v1.json');
+const learningVectors = read('fixtures/learning-rule-v2-vectors.json');
+assert.equal(learningProfile.learningRuleVersion, learningVectors.ruleVersion);
+assert.equal(learningVectors.cases.length, 25);
+assert.deepEqual(domain.$defs.PracticeMode.enum, learningProfile.practiceModes);
+assert.equal(learningProfile.profileId, config.mergeProfileId);
+const eventExample = read('fixtures/learning-event-example.json');
+const validateExample = ajv.getSchema(domain.$id + '#/$defs/PracticeData');
+assert(validateExample(eventExample.mutation.data), ajv.errorsText(validateExample.errors));
+
+for (const [type, name] of [['review','ReviewData'],['encounter','EncounterData'],['practice','PracticeData']]) {
   const validate = ajv.getSchema(domain.$id + '#/$defs/' + name);
   assert(validate(semantics[type]), type + ' 业务样例结构无效: ' + ajv.errorsText(validate.errors));
 }
@@ -50,7 +62,7 @@ assert.deepEqual(golden.vectors.find(x => x.name === 'due-interval-sequence').ev
 const primary = read('schemas/' + (config.transport === 'https-json' ? 'sync-api.v1.schema.json' : 'desktop-api.v1.schema.json'));
 const cases = read('fixtures/contracts.json');
 for (const fixture of cases) {
-  const validate = ajv.getSchema(primary.$id + '#/$defs/' + fixture.schema);
+  const validate = ajv.getSchema((fixture.schema.startsWith('Host') ? read('schemas/browser-host.v1.schema.json').$id : primary.$id) + '#/$defs/' + fixture.schema);
   assert(validate, '未知样例结构 ' + fixture.schema);
   const actual = validate(fixture.value);
   assert.equal(actual, fixture.valid, fixture.name + ': ' + ajv.errorsText(validate.errors));
@@ -107,7 +119,13 @@ if (config.transport === 'https-json') {
   for (const name of names) assert(doc.includes('### ' + name), '遗漏操作说明 ' + name);
 } else {
   const methods = read('methods.json');
-  assert.equal(methods.length, 52);
+  const host = read('host-methods.json');
+  assert.equal(host.length, 7);
+  for (const item of host) {
+    assert(cases.some(x=>x.valid && x.schema==='HostRequest' && x.value.method===item.method));
+    assert(cases.some(x=>x.valid && x.schema==='HostResponse' && x.value.method===item.method));
+  }
+  assert.equal(methods.length, 61);
   assert.equal(new Set(methods.map(x => x.method)).size, methods.length);
   assert.equal(primary.$defs.Request.oneOf.length, methods.length);
   const doc = fs.readFileSync(path.join(root, 'docs/接口规范.md'), 'utf8');

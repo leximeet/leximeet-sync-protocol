@@ -1,9 +1,9 @@
 # 契约仓库约定
 
-- 用中文说明和注释；禁止读取 docs/.chat；只在 main 工作，禁止 push / PR。
-- 本仓是 1.0.0 设计候选，不是正在运行的服务、SDK 或三端互通证明。只改约定的契约路径。
-- 共享业务模型以 Sync API 仓库为维护源，本机仓保存相同哈希的快照；不引入运行时跨仓依赖。
-- 请求、响应、语义、样例、兼容政策必须一致；运行 npm run verify，不通过放宽约束或重写期望消除失败。
-- 不运行旧四仓 verify:workspace 来冒充新契约验收；实际消费端集成后才执行对应联合验收。
-- 公开仓库只放开发者规范与使用结果，过程、源码盘点和备份操作留在工作区 dcs/opensource。
-- 更新 CHANGELOG 和中文 git-commit-message.txt，明确暂存路径并实际本地提交。
+- 中文说明与注释；不读 docs/.chat，只在 main 工作，禁止 push / PR。
+- 当前为 1.0.0-rc.2 合同基线；首次 1.0.0 发布 Browser、Desktop、LMCP，Core 随 Desktop；LMSP 提前设计、用于应用 2.0.0，不作为首次发布门槛。
+- 冻结设计不等于消费端已实现或已联合验收。学习规则、API、Dictionary 和应用版本分别管理。
+- 共享模型/学习规则以 Sync 仓为维护源，本机仓保存同哈希快照；无运行时跨仓依赖。
+- Schema、语义、样例、OpenAPI、方法表与文档一致；运行 npm run verify，不放宽断言修绿。
+- 公开仓库只存结果型开发者规范；分析过程与备份留工作区 dcs/opensource。
+- 更新 CHANGELOG、中文 git-commit-message.txt，明确暂存自己的路径并实际本地提交。

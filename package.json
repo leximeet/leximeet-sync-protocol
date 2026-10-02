@@ -1,6 +1,6 @@
 {
   "name": "@leximeet/sync-api-contract",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0-rc.2",
   "private": true,
   "description": "词遇 云端 Sync API 开发者设计合同",
   "license": "GPL-3.0-only",
