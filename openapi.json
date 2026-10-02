@@ -3,7 +3,7 @@
   "info": {
     "title": "LexiMeet 云端 Sync API",
     "version": "1.0.0",
-    "description": "应用 2.0.0 云同步的前置合同基线；API 目标 1.0.0，候选 1.0.0-rc.3。预发布测试资料可重建，正式应用 1.0.0 数据必须保留；未声明云服务已实现。"
+    "description": "应用 2.0.0 云同步的前置合同基线；API 目标 1.0.0，候选 1.0.0-rc.4。预发布测试资料可重建，正式应用 1.0.0 数据必须保留；未声明云服务已实现。仅独立设备提交同步请求；连接模式插件封存资料、退出独立账号并停止同步。"
   },
   "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
   "servers": [
@@ -4449,6 +4449,9 @@
             "maxItems": 20,
             "minItems": 1,
             "uniqueItems": true
+          },
+          "mode": {
+            "const": "independent"
           }
         },
         "required": [
@@ -4458,7 +4461,8 @@
           "supportedEntityTypes",
           "algorithmProfileIds",
           "learningRuleVersions",
-          "mergeProfileIds"
+          "mergeProfileIds",
+          "mode"
         ],
         "additionalProperties": false
       },

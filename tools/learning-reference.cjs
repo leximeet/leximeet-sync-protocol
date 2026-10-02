@@ -1,6 +1,6 @@
 'use strict';
 
-// 合同参考模型：验证顺序、积分、首次反馈、到期门槛与切换隔离。不是生产排程器。
+// 合同参考模型：验证顺序、积分、首次反馈、到期门槛与事件重放。不是生产排程器。
 const { hash, studyDay } = require('./reference.cjs');
 const DAY = 86400000;
 const instant = value => new Date(value).toISOString();
@@ -89,35 +89,10 @@ function project(events, asOf, {retracted = [], scheduler = null, seed = null} =
     newDays:[...newDays].sort(),reviewDays:[...reviewDays].sort(),memory,scheduling,timeline};
 }
 
-class OwnerRouter {
-  constructor() {this.owner='independent';this.epoch=1;this.pending=new Map();this.business=[];this.cloudPaused=true;}
-  send(id,payload) {
-    if (this.owner==='preparing' || this.owner==='reconnecting') reject('OWNER_NOT_WRITABLE');
-    const context={owner:this.owner,epoch:this.epoch,id,payload:structuredClone(payload)};
-    this.pending.set(id,context);return context;
-  }
-  switch(owner) {this.owner=owner;this.epoch++;this.cloudPaused=true;}
-  receive(context,result) {
-    this.pending.delete(context.id);
-    if (context.owner!==this.owner || context.epoch!==this.epoch) return {applied:false,recoveryOwner:context.owner};
-    this.business.push(result);return {applied:true};
-  }
-  disconnect() {if (this.owner==='desktop') this.owner='reconnecting';}
-}
-function hostGuard(request, grant, page, now) {
-  if (request.connectionId!==grant.connectionId || request.grantId!==grant.id || request.grantToken!==grant.token ||
-      hash(request.workspace)!==hash(grant.workspace) || grant.revoked) reject('STALE_GRANT');
-  if (Date.parse(grant.expiresAt)<=Date.parse(now)) reject('STALE_GRANT');
-  if (Date.parse(request.deadlineAt)<=Date.parse(now)) reject('DEADLINE_EXCEEDED');
-  const capability={'browser.getContext':'browser.context/1','browser.readSelection':'browser.selection/1',
-    'browser.highlight':'browser.highlight/1','browser.openSource':'browser.open-source/1','browser.requestSidePanel':'browser.side-panel/1'}[request.method];
-  if (capability && !grant.capabilities.includes(capability)) reject('CAPABILITY_UNAVAILABLE');
-  if (request.params.documentRevision && (request.params.pageHandle!==page?.handle || request.params.documentRevision!==page?.revision)) reject('PAGE_STALE');
-}
 function validSource(source, collectionIntent) {
   if (source.kind==='web') {
     const url=new URL(source.url);
     if (!['https:','http:'].includes(url.protocol) || url.username || url.password || url.hash || collectionIntent!=='collect') reject('INVALID_SOURCE');
   } else if (!['manual','clipboard'].includes(source.kind) || source.url!==null || collectionIntent!==(source.kind==='clipboard'?'context-only':'collect')) reject('INVALID_SOURCE');
 }
-module.exports={ordered,nextDay,validatePractice,project,OwnerRouter,hostGuard,validSource};
+module.exports={ordered,nextDay,validatePractice,project,validSource};

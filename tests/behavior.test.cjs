@@ -141,29 +141,6 @@ test('pull 保留本地待提交字段并保留未知响应字段', () => {
   assert.equal(R.effectiveData(state,key('x')).name,'本地正在改');
   assert.equal(R.effectiveData(state,key('x')).futureIcon,'book'); assert.equal(state.outbox.length,1);
 });
-test('接管页重试有界，变更同页内容和缺页提交都拒绝', () => {
-  const attach=new R.Attachment('archive',2), records=[{entityType:'tag',entityId:'a'}];
-  attach.append(0,records,R.hash(records)); attach.append(0,records,R.hash(records));
-  const altered=[{entityType:'tag',entityId:'b'}];
-  assert.throws(() => attach.append(0,altered,R.hash(altered)),fail('ATTACHMENT_PAGE_REUSED'));
-  assert.throws(() => attach.preview('1',true),fail('ATTACHMENT_CONFLICT')); assert.equal(attach.state,'staging');
-});
-test('接管未解决冲突或目标 revision 变化不能切换写入者', () => {
-  const attach=new R.Attachment('archive',1), records=[{entityType:'tag',entityId:'a'}]; attach.append(0,records,R.hash(records));
-  assert.throws(() => attach.preview('1',false),fail('ATTACHMENT_CONFLICT'));
-  const digest=attach.preview('1',true);
-  assert.throws(() => attach.commit('2',digest),fail('ATTACHMENT_CONFLICT')); assert.equal(attach.state,'ready');
-});
-test('接管提交 ACK 丢失后查询或重试得到同一归档，不能取消已提交', () => {
-  const attach=new R.Attachment('archive',1), records=[{entityType:'tag',entityId:'a'}]; attach.append(0,records,R.hash(records));
-  const digest=attach.preview('1',true); assert.equal(attach.commit('1',digest),'archive');
-  assert.equal(attach.state,'committed'); assert.equal(attach.commit('1',digest),'archive');
-  assert.throws(() => attach.cancel(),fail('ALREADY_COMMITTED'));
-});
-test('脱离默认阻止未知操作，明确保留时不自动向新活动库重放', () => {
-  assert.throws(() => R.detach(['unknown'],'require-empty'),fail('PENDING_OPERATIONS'));
-  assert.deepEqual(R.detach(['unknown'],'retain-for-manual-recovery'),{retained:['unknown'],autoReplay:false});
-});
 test('语境的文字范围与 URL 安全语义都验证', () => {
   const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'../fixtures/semantics.json'),'utf8')).encounter;
   R.validateFact('encounter',fixture);

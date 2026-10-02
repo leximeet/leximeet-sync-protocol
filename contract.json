@@ -1,6 +1,6 @@
 {
   "apiVersion": "1.0.0",
-  "packageVersion": "1.0.0-rc.3",
+  "packageVersion": "1.0.0-rc.4",
   "status": "advance-design-baseline",
   "runtimeImplemented": false,
   "transport": "https-json",
@@ -12,5 +12,17 @@
   "learningRuleVersion": "leximeet.learning/2",
   "mergeProfileId": "leximeet.learning-sync/1",
   "preReleaseCompatibility": "none",
-  "releasedDataPolicy": "preserve-from-application-1.0.0"
+  "releasedDataPolicy": "preserve-from-application-1.0.0",
+  "connectedClientPolicy": {
+    "dataTransfer": "none",
+    "independentWorkspace": "frozen-local",
+    "independentAccount": "signed-out",
+    "cloudSyncOwner": "desktop",
+    "management": "open-desktop",
+    "settings": [
+      "disconnect"
+    ],
+    "disconnect": "resume-independent-signed-out",
+    "temporaryDisconnect": "reconnect-only"
+  }
 }

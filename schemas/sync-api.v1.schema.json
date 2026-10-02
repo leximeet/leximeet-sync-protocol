@@ -69,6 +69,9 @@
           "maxItems": 20,
           "minItems": 1,
           "uniqueItems": true
+        },
+        "mode": {
+          "const": "independent"
         }
       },
       "required": [
@@ -78,7 +81,8 @@
         "supportedEntityTypes",
         "algorithmProfileIds",
         "learningRuleVersions",
-        "mergeProfileIds"
+        "mergeProfileIds",
+        "mode"
       ],
       "additionalProperties": false
     },

@@ -1,14 +1,11 @@
-# 贡献与本地验证
+# 维护规范
 
-先阅读 [版本与兼容](docs/兼容与迭代.md) 和 [实现与验收](docs/实现与验收.md)。业务合同优先于框架和内部数据库形状，公开文档使用中文，标识符使用稳定英文。
+结果型架构、字段、样例和行为规则在本仓维护；过程讨论与测试备份不进入公开仓库。
 
-```sh
-npm ci --ignore-scripts
-npm run verify
-```
+变更方法、字段或行为时，同步更新 Schema、方法表/OpenAPI、样例、参考测试和文档。先明确版本范围，预发布可调整旧候选，正式发布后按兼容政策处理。
 
-需要 Node.js 22.12+。开发依赖只用于验证，不是消费端运行时依赖；未提供服务、SDK 或生产同步引擎。修改共享模型时同步本机仓快照并核对 shared-manifest.json；修改结果必须更新正反样例、参考行为、CHANGELOG。新增规则不可沿用原 profile 名称改变语义。
+完整领域模型和学习规则由 LMSP 维护，LMCP 只复制生成的 reading-domain 快照。使用 LMSP 的 npm run shared:generate 导出；复制后核对同哈希，不能分别手改成两套语义。
 
-不要提交账号、token、个人学习记录、绝对私有路径、过程讨论、截图证据或恢复归档。真实联合测试使用独立资料与进程；通过本仓测试不能替代 Native Host、IndexedDB/SQLite/MySQL 事务和 UI 验收。
+运行 npm ci --ignore-scripts、npm run verify。LMCP 规范修改后先运行 npm run contract:generate 更新交付摘要。结构和参考模型检查通过不表示真实消费端已通过联调。
 
-首次正式发布前按当前候选直接实现，测试资料在明确隔离环境重建；无需预发布升级脚本。正式 1.0.0 起，破坏已发布合同或资料含义的变更必须按兼容政策处理。
+更新 CHANGELOG 和中文 git-commit-message.txt。本文不授权推送或发布；按维护者确认的发布流程执行。

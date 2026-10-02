@@ -29,7 +29,10 @@ const config = read('contract.json');
 assert.equal(config.domainSha256, digest('schemas/domain.v1.schema.json'));
 assert.equal(config.apiVersion, '1.0.0');
 assert.equal(config.status, config.transport === 'https-json' ? 'advance-design-baseline' : 'implementation-baseline');
-assert.equal(config.packageVersion, '1.0.0-rc.3');
+assert.equal(config.packageVersion, '1.0.0-rc.4');
+assert.deepEqual(require('./export-reading-domain.cjs').build(), read('schemas/reading-domain.v1.schema.json'));
+assert.equal(config.connectedClientPolicy.independentAccount, 'signed-out');
+assert.equal(read('schemas/sync-api.v1.schema.json').$defs.Client.properties.mode.const, 'independent');
 assert.equal(config.jointAcceptancePassed, false);
 assert.equal(config.runtimeImplemented, false);
 assert.equal(config.preReleaseCompatibility, 'none');
@@ -85,6 +88,7 @@ if (config.transport === 'https-json') {
   const api = read('openapi.json');
   assert.equal(api.openapi, '3.1.1');
   assert.equal(api.info.version, config.apiVersion);
+  assert(api.info.description.includes(config.packageVersion), 'OpenAPI 描述中的候选版本必须与合同一致');
   const names = new Set();
   for (const [route, item] of Object.entries(api.paths)) for (const [verb, op] of Object.entries(item)) {
     assert(['get','post'].includes(verb));
@@ -119,24 +123,6 @@ if (config.transport === 'https-json') {
   assert.equal(names.size, 9);
   const doc = fs.readFileSync(path.join(root, 'docs/接口规范.md'), 'utf8');
   for (const name of names) assert(doc.includes('### ' + name), '遗漏操作说明 ' + name);
-} else {
-  const methods = read('methods.json');
-  const host = read('host-methods.json');
-  assert.equal(host.length, 7);
-  for (const item of host) {
-    assert(cases.some(x=>x.valid && x.schema==='HostRequest' && x.value.method===item.method));
-    assert(cases.some(x=>x.valid && x.schema==='HostResponse' && x.value.method===item.method));
-  }
-  assert.equal(methods.length, 61);
-  assert.equal(new Set(methods.map(x => x.method)).size, methods.length);
-  assert.equal(primary.$defs.Request.oneOf.length, methods.length);
-  const doc = fs.readFileSync(path.join(root, 'docs/接口规范.md'), 'utf8');
-  for (const method of methods) {
-    assert(doc.includes('### ' + method.method), '遗漏方法说明');
-    assert(cases.some(x => x.valid && x.value.method === method.method && x.schema === 'Request'));
-    assert(cases.some(x => x.valid && x.value.method === method.method && x.schema === 'Response'));
-    if (method.write) assert(primary.$defs[method.method + 'Params'].required.includes('mutationId'));
-  }
 }
 
 let diagrams = 0;

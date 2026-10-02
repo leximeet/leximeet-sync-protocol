@@ -27,7 +27,7 @@
         "mergeProfileIds": [
           "leximeet.learning-sync/1"
         ],
-        "contractVersion": "1.0.0-rc.3"
+        "contractVersion": "1.0.0-rc.4"
       }
     },
     "valid": true
@@ -61,7 +61,8 @@
         ],
         "mergeProfileIds": [
           "leximeet.learning-sync/1"
-        ]
+        ],
+        "mode": "independent"
       }
     },
     "valid": true
@@ -95,7 +96,8 @@
         ],
         "mergeProfileIds": [
           "leximeet.learning-sync/1"
-        ]
+        ],
+        "mode": "independent"
       },
       "unexpected": true
     },
@@ -159,7 +161,8 @@
         ],
         "mergeProfileIds": [
           "leximeet.learning-sync/1"
-        ]
+        ],
+        "mode": "independent"
       },
       "mutations": [
         {
@@ -212,7 +215,8 @@
         ],
         "mergeProfileIds": [
           "leximeet.learning-sync/1"
-        ]
+        ],
+        "mode": "independent"
       },
       "mutations": [
         {
@@ -301,7 +305,8 @@
         ],
         "mergeProfileIds": [
           "leximeet.learning-sync/1"
-        ]
+        ],
+        "mode": "independent"
       }
     },
     "valid": true
@@ -333,7 +338,8 @@
         ],
         "mergeProfileIds": [
           "leximeet.learning-sync/1"
-        ]
+        ],
+        "mode": "independent"
       },
       "unexpected": true
     },
@@ -1153,6 +1159,113 @@
           "judgeVersion": "leximeet.judge/1"
         }
       }
+    },
+    "valid": false
+  },
+  {
+    "name": "connected-browser-cannot-push",
+    "schema": "PushRequest",
+    "value": {
+      "generation": "11111111-1111-4111-8111-111111111111",
+      "client": {
+        "deviceId": "11111111-1111-4111-8111-111111111111",
+        "clientKind": "browser",
+        "apiVersion": "1.0.0",
+        "supportedEntityTypes": [
+          "word",
+          "notebook",
+          "tag",
+          "studyPlan",
+          "encounter",
+          "practice",
+          "retraction"
+        ],
+        "algorithmProfileIds": [
+          "leximeet.fsrs6/1"
+        ],
+        "learningRuleVersions": [
+          "leximeet.learning/2"
+        ],
+        "mergeProfileIds": [
+          "leximeet.learning-sync/1"
+        ],
+        "mode": "connected"
+      },
+      "mutations": [
+        {
+          "mutationId": "11111111-1111-4111-8111-111111111111",
+          "entityType": "word",
+          "entityId": "dict:11111111-1111-4111-8111-111111111111",
+          "operation": "create",
+          "baseRevision": "0",
+          "data": {
+            "word": {
+              "kind": "dictionary",
+              "entryId": "11111111-1111-4111-8111-111111111111",
+              "release": "0.0.3",
+              "entrySchema": "leximeet.entry.v2"
+            },
+            "personalMeaning": "x",
+            "note": "x",
+            "collected": true,
+            "notebookIds": [],
+            "tagIds": []
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "sync-requires-explicit-independent-mode",
+    "schema": "PushRequest",
+    "value": {
+      "generation": "11111111-1111-4111-8111-111111111111",
+      "client": {
+        "deviceId": "11111111-1111-4111-8111-111111111111",
+        "clientKind": "browser",
+        "apiVersion": "1.0.0",
+        "supportedEntityTypes": [
+          "word",
+          "notebook",
+          "tag",
+          "studyPlan",
+          "encounter",
+          "practice",
+          "retraction"
+        ],
+        "algorithmProfileIds": [
+          "leximeet.fsrs6/1"
+        ],
+        "learningRuleVersions": [
+          "leximeet.learning/2"
+        ],
+        "mergeProfileIds": [
+          "leximeet.learning-sync/1"
+        ]
+      },
+      "mutations": [
+        {
+          "mutationId": "11111111-1111-4111-8111-111111111111",
+          "entityType": "word",
+          "entityId": "dict:11111111-1111-4111-8111-111111111111",
+          "operation": "create",
+          "baseRevision": "0",
+          "data": {
+            "word": {
+              "kind": "dictionary",
+              "entryId": "11111111-1111-4111-8111-111111111111",
+              "release": "0.0.3",
+              "entrySchema": "leximeet.entry.v2"
+            },
+            "personalMeaning": "x",
+            "note": "x",
+            "collected": true,
+            "notebookIds": [],
+            "tagIds": []
+          }
+        }
+      ]
     },
     "valid": false
   }

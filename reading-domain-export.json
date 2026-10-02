@@ -1,0 +1,21 @@
+{
+  "source": "schemas/domain.v1.schema.json",
+  "target": "schemas/reading-domain.v1.schema.json",
+  "roots": [
+    "Cursor",
+    "Day",
+    "EncounterRecordRead",
+    "ErrorRead",
+    "NotebookRecordRead",
+    "Range",
+    "RangeRead",
+    "Revision",
+    "Sha256",
+    "Timestamp",
+    "Uuid",
+    "Version",
+    "WordRef",
+    "WordRefRead",
+    "WorkspaceIdentity"
+  ]
+}

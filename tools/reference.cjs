@@ -47,7 +47,8 @@ function validateFact(type, data) {
     validateRanges(data.originalSentence,data.occurrenceRanges,data.surface);
     validateRanges(data.savedExcerpt,data.excerptRanges,data.surface);
     if (data.source.kind === 'web') {
-      const url = new URL(data.source.url);
+      let url;
+      try { url = new URL(data.source.url); } catch { fail('INVALID_SOURCE_URL'); }
       if (!['http:','https:'].includes(url.protocol) || url.username || url.password || url.hash) fail('INVALID_SOURCE_URL');
     } else if (data.source.url !== null) fail('INVALID_SOURCE_URL');
     studyDay(data.occurredAt,data.timeZone);
@@ -119,26 +120,4 @@ function effectiveData(state,key) {
   for (const mutation of state.outbox.filter(x => x.entityType+'/'+x.entityId===key)) if (mutation.operation==='patch') data={...data,...mutation.data};
   return data;
 }
-class Attachment {
-  constructor(archiveId,pageCount) { this.archiveId=archiveId; this.pageCount=pageCount; this.pages={}; this.state='staging'; }
-  append(index,records,sha256) {
-    if (this.state!=='staging' || hash(records)!==sha256 || index>=this.pageCount) fail('INVALID_ATTACHMENT_PAGE');
-    if (this.pages[index] && hash(this.pages[index])!==sha256) fail('ATTACHMENT_PAGE_REUSED');
-    this.pages[index]=copy(records);
-  }
-  preview(revision,resolved) {
-    if (Object.keys(this.pages).length!==this.pageCount || !resolved) fail('ATTACHMENT_CONFLICT');
-    this.revision=revision; this.digest=hash({revision,pages:this.pages}); this.state='ready'; return this.digest;
-  }
-  commit(revision,digest) {
-    if (this.state==='committed') return this.archiveId;
-    if (this.state!=='ready' || revision!==this.revision || digest!==this.digest) fail('ATTACHMENT_CONFLICT');
-    this.state='committed'; return this.archiveId;
-  }
-  cancel() { if (this.state==='committed') fail('ALREADY_COMMITTED'); this.state='cancelled'; return this.archiveId; }
-}
-function detach(pending,disposition) {
-  if (pending.length && disposition==='require-empty') fail('PENDING_OPERATIONS');
-  return {retained:copy(pending),autoReplay:false};
-}
-module.exports={canonical,hash,wordKey,studyDay,validateRanges,validateFact,Store,applyPage,effectiveData,Attachment,detach};
+module.exports={canonical,hash,wordKey,studyDay,validateRanges,validateFact,Store,applyPage,effectiveData};

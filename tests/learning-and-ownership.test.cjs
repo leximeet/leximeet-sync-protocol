@@ -34,7 +34,7 @@ test('同 ID 不同事实、同设备序号复用、同题换词均拒绝',()=>{
   assert.throws(()=>L.ordered([a,event(1,{deviceSeq:'1'})]),/DEVICE_SEQUENCE_REUSED/);
   assert.throws(()=>L.ordered([a,event(1,{attemptId:'a0',mode:'copy'})]),/ATTEMPT_BINDING_MISMATCH/);
 });
-test('接管前后写入设备变化，同一个冻结 attempt 仍只结算一次',()=>{
+test('跨设备重复的同一 attempt 仍只结算一次',()=>{
   const a=event(0),b=event(1,{attemptId:'a0',origin:{deviceId:'99999999-9999-4999-8999-999999999999',clientKind:'desktop'}});
   assert.equal(L.project([a,b],at).score,12);
 });
@@ -86,23 +86,4 @@ test('网页 手动 剪贴板使用各自来源与收藏意图',()=>{
   L.validSource({kind:'manual',url:null},'collect');L.validSource({kind:'clipboard',url:null},'context-only');
   assert.throws(()=>L.validSource({kind:'clipboard',url:'https://example.invalid'},'collect'),/INVALID_SOURCE/);
   assert.throws(()=>L.validSource({kind:'web',url:'file:///private'},'collect'),/INVALID_SOURCE/);
-});
-test('旧 Provider 迟到响应只能进恢复日志，不能写新独立库',()=>{
-  const r=new L.OwnerRouter();r.switch('desktop');const request=r.send('m1',{answer:'apple'});r.switch('independent');
-  assert.deepEqual(r.receive(request,{score:20}),{applied:false,recoveryOwner:'desktop'});assert.equal(r.business.length,0);assert.equal(r.cloudPaused,true);
-});
-test('通道断开仍归桌面，不能默默改为独立写入',()=>{
-  const r=new L.OwnerRouter();r.switch('desktop');r.disconnect();assert.equal(r.owner,'reconnecting');
-  assert.throws(()=>r.send('m2',{}),/OWNER_NOT_WRITABLE/);
-});
-test('反向调用隔离旧连接 工作区及页面代次',()=>{
-  const grant={connectionId:'c1',id:'g1',token:'secret',workspace:{workspaceId:'w1',generation:'v1'},capabilities:['browser.highlight/1'],expiresAt:'2026-10-02T00:10:00.000Z'};
-  const request={method:'browser.highlight',connectionId:'c1',grantId:'g1',grantToken:'secret',workspace:grant.workspace,deadlineAt:'2026-10-02T00:00:15.000Z',params:{pageHandle:'p1',documentRevision:'d1'}};
-  L.hostGuard(request,grant,{handle:'p1',revision:'d1'},at);
-  assert.throws(()=>L.hostGuard({...request,connectionId:'c0'},grant,null,at),/STALE_GRANT/);
-  assert.throws(()=>L.hostGuard({...request,workspace:{workspaceId:'w2',generation:'v1'}},grant,null,at),/STALE_GRANT/);
-  assert.throws(()=>L.hostGuard(request,grant,{handle:'p1',revision:'d2'},at),/PAGE_STALE/);
-  assert.throws(()=>L.hostGuard(request,{...grant,capabilities:[]},null,at),/CAPABILITY_UNAVAILABLE/);
-  assert.throws(()=>L.hostGuard(request,grant,null,'2026-10-02T00:00:20.000Z'),/DEADLINE_EXCEEDED/);
-  assert.throws(()=>L.hostGuard(request,grant,null,'2026-10-02T00:11:00.000Z'),/STALE_GRANT/);
 });
