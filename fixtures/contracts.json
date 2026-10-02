@@ -11,7 +11,6 @@
           "tag",
           "studyPlan",
           "encounter",
-          "review",
           "practice",
           "retraction"
         ],
@@ -28,7 +27,7 @@
         "mergeProfileIds": [
           "leximeet.learning-sync/1"
         ],
-        "contractVersion": "1.0.0"
+        "contractVersion": "1.0.0-rc.3"
       }
     },
     "valid": true
@@ -51,7 +50,6 @@
           "tag",
           "studyPlan",
           "encounter",
-          "review",
           "practice",
           "retraction"
         ],
@@ -86,7 +84,6 @@
           "tag",
           "studyPlan",
           "encounter",
-          "review",
           "practice",
           "retraction"
         ],
@@ -119,7 +116,6 @@
           "tag",
           "studyPlan",
           "encounter",
-          "review",
           "practice",
           "retraction"
         ]
@@ -152,7 +148,6 @@
           "tag",
           "studyPlan",
           "encounter",
-          "review",
           "practice",
           "retraction"
         ],
@@ -183,7 +178,6 @@
             "personalMeaning": "x",
             "note": "x",
             "collected": true,
-            "manualMastered": false,
             "notebookIds": [],
             "tagIds": []
           }
@@ -207,7 +201,6 @@
           "tag",
           "studyPlan",
           "encounter",
-          "review",
           "practice",
           "retraction"
         ],
@@ -238,7 +231,6 @@
             "personalMeaning": "x",
             "note": "x",
             "collected": true,
-            "manualMastered": false,
             "notebookIds": [],
             "tagIds": []
           }
@@ -298,7 +290,6 @@
           "tag",
           "studyPlan",
           "encounter",
-          "review",
           "practice",
           "retraction"
         ],
@@ -331,7 +322,6 @@
           "tag",
           "studyPlan",
           "encounter",
-          "review",
           "practice",
           "retraction"
         ],
@@ -445,7 +435,6 @@
         "personalMeaning": "x",
         "note": "x",
         "collected": true,
-        "manualMastered": false,
         "notebookIds": [],
         "tagIds": []
       }
@@ -694,35 +683,6 @@
     "schema": "Mutation",
     "value": {
       "mutationId": "11111111-1111-4111-8111-111111111111",
-      "entityType": "review",
-      "entityId": "11111111-1111-4111-8111-111111111111",
-      "operation": "append",
-      "baseRevision": "0",
-      "data": {
-        "word": {
-          "kind": "dictionary",
-          "entryId": "11111111-1111-4111-8111-111111111111",
-          "release": "0.0.3",
-          "entrySchema": "leximeet.entry.v2"
-        },
-        "rating": "again",
-        "algorithmProfileId": "leximeet.fsrs6/1",
-        "initialDueAt": "2026-10-02T00:00:00.000Z",
-        "occurredAt": "2026-10-02T00:00:00.000Z",
-        "origin": {
-          "deviceId": "11111111-1111-4111-8111-111111111111",
-          "clientKind": "desktop"
-        },
-        "purpose": "legacy-scheduler"
-      }
-    },
-    "valid": true
-  },
-  {
-    "name": "变更 16",
-    "schema": "Mutation",
-    "value": {
-      "mutationId": "11111111-1111-4111-8111-111111111111",
       "entityType": "practice",
       "entityId": "11111111-1111-4111-8111-111111111111",
       "operation": "append",
@@ -765,7 +725,7 @@
     "valid": true
   },
   {
-    "name": "变更 17",
+    "name": "变更 16",
     "schema": "Mutation",
     "value": {
       "mutationId": "11111111-1111-4111-8111-111111111111",
@@ -833,7 +793,7 @@
     "valid": false
   },
   {
-    "name": "拒绝 过时模式",
+    "name": "拒绝 未定义模式",
     "schema": "Mutation",
     "value": {
       "mutationId": "11111111-1111-4111-8111-111111111111",
@@ -879,7 +839,7 @@
     "valid": false
   },
   {
-    "name": "拒绝 旧完成标准",
+    "name": "拒绝 四档完成标准",
     "schema": "Mutation",
     "value": {
       "mutationId": "11111111-1111-4111-8111-111111111111",
@@ -1027,13 +987,171 @@
       "operation": "delete",
       "baseRevision": "0",
       "data": {
-        "planId": null,
-        "goal": null,
-        "active": true,
-        "dailyNew": 1,
-        "dailyReview": 0,
-        "startedOn": null,
-        "timeZone": "Asia/Shanghai"
+        "planId": null
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "同步新学额度 50",
+    "schema": "Mutation",
+    "value": {
+      "mutationId": "11111111-1111-4111-8111-111111111111",
+      "entityType": "studyPlan",
+      "entityId": "11111111-1111-4111-8111-111111111111",
+      "operation": "patch",
+      "baseRevision": "0",
+      "data": {
+        "dailyNew": 50
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "同步新学额度 51",
+    "schema": "Mutation",
+    "value": {
+      "mutationId": "11111111-1111-4111-8111-111111111111",
+      "entityType": "studyPlan",
+      "entityId": "11111111-1111-4111-8111-111111111111",
+      "operation": "patch",
+      "baseRevision": "0",
+      "data": {
+        "dailyNew": 51
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "同步新学额度 200",
+    "schema": "Mutation",
+    "value": {
+      "mutationId": "11111111-1111-4111-8111-111111111111",
+      "entityType": "studyPlan",
+      "entityId": "11111111-1111-4111-8111-111111111111",
+      "operation": "patch",
+      "baseRevision": "0",
+      "data": {
+        "dailyNew": 200
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "拒绝手工掌握字段 False",
+    "schema": "Mutation",
+    "value": {
+      "mutationId": "11111111-1111-4111-8111-111111111111",
+      "entityType": "word",
+      "entityId": "dict:11111111-1111-4111-8111-111111111111",
+      "operation": "create",
+      "baseRevision": "0",
+      "data": {
+        "word": {
+          "kind": "dictionary",
+          "entryId": "11111111-1111-4111-8111-111111111111",
+          "release": "0.0.3",
+          "entrySchema": "leximeet.entry.v2"
+        },
+        "personalMeaning": "x",
+        "note": "x",
+        "collected": true,
+        "notebookIds": [],
+        "tagIds": [],
+        "manualMastered": false
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "拒绝手工掌握字段 True",
+    "schema": "Mutation",
+    "value": {
+      "mutationId": "11111111-1111-4111-8111-111111111111",
+      "entityType": "word",
+      "entityId": "dict:11111111-1111-4111-8111-111111111111",
+      "operation": "create",
+      "baseRevision": "0",
+      "data": {
+        "word": {
+          "kind": "dictionary",
+          "entryId": "11111111-1111-4111-8111-111111111111",
+          "release": "0.0.3",
+          "entrySchema": "leximeet.entry.v2"
+        },
+        "personalMeaning": "x",
+        "note": "x",
+        "collected": true,
+        "notebookIds": [],
+        "tagIds": [],
+        "manualMastered": true
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "撤销只允许当前事实",
+    "schema": "Mutation",
+    "value": {
+      "mutationId": "11111111-1111-4111-8111-111111111111",
+      "entityType": "retraction",
+      "entityId": "11111111-1111-4111-8111-111111111111",
+      "operation": "append",
+      "baseRevision": "0",
+      "data": {
+        "targetType": "review",
+        "targetId": "11111111-1111-4111-8111-111111111111",
+        "occurredAt": "2026-10-02T00:00:00.000Z",
+        "origin": {
+          "deviceId": "11111111-1111-4111-8111-111111111111",
+          "clientKind": "desktop"
+        }
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "不定义 review 同步类型",
+    "schema": "Mutation",
+    "value": {
+      "mutationId": "11111111-1111-4111-8111-111111111111",
+      "entityType": "review",
+      "entityId": "11111111-1111-4111-8111-111111111111",
+      "operation": "append",
+      "baseRevision": "0",
+      "data": {
+        "word": {
+          "kind": "dictionary",
+          "entryId": "11111111-1111-4111-8111-111111111111",
+          "release": "0.0.3",
+          "entrySchema": "leximeet.entry.v2"
+        },
+        "attemptId": "11111111-1111-4111-8111-111111111111",
+        "questionId": "11111111-1111-4111-8111-111111111111",
+        "mode": "word-list",
+        "signal": "answer",
+        "correct": true,
+        "assisted": true,
+        "ruleVersion": "leximeet.learning/2",
+        "algorithmProfileId": "leximeet.fsrs6/1",
+        "mergeProfileId": "leximeet.learning-sync/1",
+        "deviceSeq": "0",
+        "logicalClock": "0",
+        "timeZone": "Asia/Shanghai",
+        "studyDay": "2026-10-02",
+        "occurredAt": "2026-10-02T00:00:00.000Z",
+        "initialDueAt": "2026-10-02T00:00:00.000Z",
+        "origin": {
+          "deviceId": "11111111-1111-4111-8111-111111111111",
+          "clientKind": "desktop"
+        },
+        "source": "practice",
+        "durationMs": 0,
+        "evidence": {
+          "questionDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+          "answerDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+          "judgeVersion": "leximeet.judge/1"
+        }
       }
     },
     "valid": false

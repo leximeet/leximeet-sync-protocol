@@ -29,13 +29,12 @@
               "tag",
               "studyPlan",
               "encounter",
-              "review",
               "practice",
               "retraction"
             ]
           },
-          "minItems": 8,
-          "maxItems": 8,
+          "minItems": 7,
+          "maxItems": 7,
           "uniqueItems": true
         },
         "algorithmProfileIds": {
@@ -529,38 +528,6 @@
             },
             "data": {
               "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/EncounterData"
-            }
-          },
-          "required": [
-            "mutationId",
-            "entityType",
-            "entityId",
-            "operation",
-            "baseRevision",
-            "data"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "mutationId": {
-              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
-            },
-            "entityType": {
-              "const": "review"
-            },
-            "entityId": {
-              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/Uuid"
-            },
-            "operation": {
-              "const": "append"
-            },
-            "baseRevision": {
-              "const": "0"
-            },
-            "data": {
-              "$ref": "https://leximeet.github.io/contracts/domain.v1.schema.json#/$defs/ReviewData"
             }
           },
           "required": [

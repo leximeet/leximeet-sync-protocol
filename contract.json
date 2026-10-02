@@ -1,14 +1,16 @@
 {
   "apiVersion": "1.0.0",
-  "packageVersion": "1.0.0-rc.2",
+  "packageVersion": "1.0.0-rc.3",
   "status": "advance-design-baseline",
   "runtimeImplemented": false,
   "transport": "https-json",
   "domainAuthority": "leximeet-sync-protocol",
-  "domainSha256": "4232a5beef3c129cb17388f473efac96d6a16fb7ad3f967ef8b5e25f3cc10586",
+  "domainSha256": "b67605d1e53d9ea38c12f1ab4431f606dba06936a6d704f47fb1f725576daa75",
   "releaseTrack": "application-2.0.0",
   "contractFrozenForImplementation": true,
   "jointAcceptancePassed": false,
   "learningRuleVersion": "leximeet.learning/2",
-  "mergeProfileId": "leximeet.learning-sync/1"
+  "mergeProfileId": "leximeet.learning-sync/1",
+  "preReleaseCompatibility": "none",
+  "releasedDataPolicy": "preserve-from-application-1.0.0"
 }

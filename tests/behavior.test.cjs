@@ -21,13 +21,6 @@ test('公共词身份取 entryId，不因归一化查词折叠大小写身份', 
 test('自定义词不因 headword 相同而自动成为同一词', () => {
   assert.notEqual(R.wordKey({kind:'custom',customId:'1',headword:'example'}),R.wordKey({kind:'custom',customId:'2',headword:'example'}));
 });
-test('旧调度历史：完成规则来自事实当时的 policy，again 从不完成', () => {
-  assert.equal(R.completion('normal','hard'),false);
-  assert.equal(R.completion('lenient','hard'),true);
-  assert.equal(R.completion('strict','good'),false);
-  assert.equal(R.completion('strict','easy'),true);
-  for (const policy of ['normal','lenient','strict']) assert.equal(R.completion(policy,'again'),false);
-});
 test('发生时间和事实时区决定原学习日，不使用导入时 now', () => {
   const at='2026-09-30T16:30:00.000Z';
   assert.equal(R.studyDay(at,'Asia/Shanghai'),'2026-10-01');
@@ -45,25 +38,6 @@ test('JCS 摘要独立于对象字段顺序，拒绝无效 Unicode 与非有限�
   assert.notEqual(R.hash([1,2]),R.hash([2,1]));
   assert.throws(() => R.canonical('\ud800'),fail('INVALID_UNICODE'));
   assert.throws(() => R.canonical(NaN),fail('INVALID_NUMBER'));
-});
-test('旧调度历史：同次评价按日和词去重，撤销后从有效事实重新统计', () => {
-  const word={kind:'dictionary',entryId:'word-a',release:'0.0.3'};
-  const make=(id,day) => ({entityType:'review',entityId:id,data:{word,studyDay:day,completed:true,occurredAt:'2026-10-01T00:00:00.000Z'}});
-  const records=[make('a','2026-10-01'),make('b','2026-10-01'),make('c','2026-10-02')];
-  assert.equal(R.completionCount(records),2);
-  records.push({entityType:'retraction',entityId:'undo-c',data:{targetType:'review',targetId:'c'}});
-  assert.equal(R.completionCount(records),1);
-});
-test('相同毫秒的事实以 eventId 决定重放顺序，撤销保留原始时间', () => {
-  const records=['b','a'].map(id => ({entityType:'review',entityId:id,data:{occurredAt:'2026-10-01T00:00:00.000Z'}}));
-  assert.deepEqual(R.activeReviews(records).map(x=>x.entityId),['a','b']);
-  records.push({entityType:'retraction',entityId:'undo-a',data:{targetType:'review',targetId:'a'}});
-  assert.equal(R.activeReviews(records)[0].data.occurredAt,'2026-10-01T00:00:00.000Z');
-});
-test('旧调度历史：同词同日 new/review 合流，不重复消耗两个完成名额', () => {
-  const make=(id,word,kind) => ({entityType:'review',entityId:id,data:{word:{kind:'dictionary',entryId:word},kind,studyDay:'2026-10-01',completed:true,occurredAt:'2026-10-01T00:00:00.000Z'}});
-  const records=[make('a','one','new'),make('b','one','review'),make('c','two','review')];
-  assert.deepEqual(R.completionSummary(records),{completed:2,new:1,review:1});
 });
 test('ACK 丢失后重试同 mutation 返回原版本，不增加日志', () => {
   const store=new R.Store(), command=mutation('m1','x');
@@ -141,11 +115,11 @@ test('唯一计划不能通过通用删除动作消失', () => {
   const receipt=store.commit(actor,{mutationId:'delete-plan',entityType:'studyPlan',entityId:'workspace-a',operation:'delete',baseRevision:'1'});
   assert.equal(receipt.status,'rejected'); assert.equal(receipt.error.code,'PLAN_DELETE_FORBIDDEN'); assert.equal(store.head,'0');
 });
-test('事实 eventId 去重跨 mutationId，改变评级不能覆写旧事实', () => {
-  const store=new R.Store(); const m={mutationId:'one',entityType:'review',entityId:'event',operation:'append',baseRevision:'0',data:{rating:'good'}};
+test('事实 eventId 去重跨 mutationId，改变反馈不能覆写原事实', () => {
+  const store=new R.Store(); const m={mutationId:'one',entityType:'practice',entityId:'event',operation:'append',baseRevision:'0',data:{signal:'familiar'}};
   store.commit(actor,m);
   assert.equal(store.commit(actor,{...m,mutationId:'two'}).status,'duplicate');
-  assert.equal(store.commit(actor,{...m,mutationId:'three',data:{rating:'easy'}}).error.code,'EVENT_ID_REUSED');
+  assert.equal(store.commit(actor,{...m,mutationId:'three',data:{signal:'unfamiliar'}}).error.code,'EVENT_ID_REUSED');
   assert.equal(store.head,'1');
 });
 test('pull 页面与 cursor 原子安装，崩溃后整页可重试', () => {
@@ -190,13 +164,6 @@ test('脱离默认阻止未知操作，明确保留时不自动向新活动库�
   assert.throws(() => R.detach(['unknown'],'require-empty'),fail('PENDING_OPERATIONS'));
   assert.deepEqual(R.detach(['unknown'],'retain-for-manual-recovery'),{retained:['unknown'],autoReplay:false});
 });
-test('旧调度历史：同一评价的 completed、学习日与算法 profile 都需要语义验证', () => {
-  const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'../fixtures/semantics.json'),'utf8')).review;
-  R.validateFact('review',fixture);
-  assert.throws(() => R.validateFact('review',{...fixture,completed:false}),fail('INVALID_COMPLETION'));
-  assert.throws(() => R.validateFact('review',{...fixture,studyDay:'2026-09-30'}),fail('INVALID_STUDY_DAY'));
-  assert.throws(() => R.validateFact('review',{...fixture,algorithmProfileId:'unverified'}),fail('UNSUPPORTED_ALGORITHM'));
-});
 test('语境的文字范围与 URL 安全语义都验证', () => {
   const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'../fixtures/semantics.json'),'utf8')).encounter;
   R.validateFact('encounter',fixture);
@@ -209,4 +176,23 @@ test('调度 golden 含四评级和固定独立参考轨迹，未把当前浏览
   assert.deepEqual(golden.vectors.find(x=>x.name==='due-interval-sequence').events.map(x=>x.intervalDays),[0,4,14,45,135,372,0,0,2,5,10,20,40]);
   const memo=golden.vectors.find(x=>x.name==='memo-same-time').events.at(-1).expected;
   assert(Math.abs(memo.stability-49.4472)<0.0001); assert(Math.abs(memo.difficulty-6.8271)<0.0001);
+});
+
+test('首次基线不接受旧 review 实体，不写记录或推进日志', () => {
+  const store=new R.Store();
+  const receipt=store.commit(actor,{mutationId:'unsupported',entityType:'review',entityId:'event',operation:'append',baseRevision:'0',data:{rating:'good'}});
+  assert.equal(receipt.status,'rejected'); assert.equal(receipt.error.code,'UNKNOWN_ENTITY_TYPE');
+  assert.equal(store.head,'0'); assert.deepEqual(store.records,{}); assert.deepEqual(store.log,[]);
+});
+test('正式基线离线学习首次同步保留身份 时间与 origin，重试只产生一条事实', () => {
+  const store=new R.Store();
+  const request=JSON.parse(fs.readFileSync(path.join(__dirname,'../fixtures/learning-event-example.json'),'utf8')).mutation;
+  const data=request.data;
+  const first=store.commit(actor,request);
+  assert.deepEqual(first.entity.data,data);
+  const second=store.commit(actor,{...request,mutationId:'retry-upload'});
+  assert.equal(second.status,'duplicate'); assert.equal(store.head,'1');
+  assert.equal(second.entity.entityId,request.entityId);
+  assert.deepEqual(second.entity.data.origin,data.origin);
+  assert.equal(second.entity.data.occurredAt,data.occurredAt);
 });

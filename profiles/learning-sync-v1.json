@@ -23,8 +23,6 @@
     "generation",
     "attemptId"
   ],
-  "legacyReviewPurpose": "legacy-scheduler",
-  "newSchedulingSource": "practice",
   "completionSource": "replay",
   "dailyNewDefault": 10,
   "dailyReviewDefault": 20,
@@ -36,5 +34,6 @@
     "listening",
     "cloze"
   ],
-  "source": "docs/学习事件与合并.md"
+  "source": "docs/学习事件与合并.md",
+  "schedulingSource": "practice"
 }

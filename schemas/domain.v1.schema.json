@@ -198,10 +198,6 @@
         "collected": {
           "type": "boolean"
         },
-        "manualMastered": {
-          "const": false,
-          "description": "兼容占位；新规则的熟悉状态只能从学习事实投影，旧标记保存在迁移归档。"
-        },
         "notebookIds": {
           "type": "array",
           "items": {
@@ -226,7 +222,6 @@
         "personalMeaning",
         "note",
         "collected",
-        "manualMastered",
         "notebookIds",
         "tagIds"
       ],
@@ -298,7 +293,7 @@
         "dailyNew": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 200
+          "maximum": 50
         },
         "dailyReview": {
           "type": "integer",
@@ -478,80 +473,6 @@
       ],
       "additionalProperties": false
     },
-    "ReviewData": {
-      "type": "object",
-      "properties": {
-        "word": {
-          "$ref": "#/$defs/WordRef"
-        },
-        "kind": {
-          "type": "string",
-          "enum": [
-            "new",
-            "review"
-          ],
-          "description": "仅在旧记录确实保存时携带，不补造历史；不参与 v2 完成数。"
-        },
-        "rating": {
-          "type": "string",
-          "enum": [
-            "again",
-            "hard",
-            "good",
-            "easy"
-          ]
-        },
-        "algorithmProfileId": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 80
-        },
-        "timeZone": {
-          "$ref": "#/$defs/TimeZone",
-          "description": "仅在旧记录确实保存时携带，不补造历史；不参与 v2 完成数。"
-        },
-        "studyDay": {
-          "$ref": "#/$defs/Day",
-          "description": "仅在旧记录确实保存时携带，不补造历史；不参与 v2 完成数。"
-        },
-        "completionPolicy": {
-          "type": "string",
-          "enum": [
-            "lenient",
-            "normal",
-            "strict"
-          ],
-          "description": "仅在旧记录确实保存时携带，不补造历史；不参与 v2 完成数。"
-        },
-        "completed": {
-          "type": "boolean",
-          "description": "仅在旧记录确实保存时携带，不补造历史；不参与 v2 完成数。"
-        },
-        "initialDueAt": {
-          "$ref": "#/$defs/Timestamp"
-        },
-        "occurredAt": {
-          "$ref": "#/$defs/Timestamp"
-        },
-        "origin": {
-          "$ref": "#/$defs/Origin"
-        },
-        "purpose": {
-          "const": "legacy-scheduler"
-        }
-      },
-      "required": [
-        "word",
-        "rating",
-        "algorithmProfileId",
-        "initialDueAt",
-        "occurredAt",
-        "origin",
-        "purpose"
-      ],
-      "additionalProperties": false,
-      "description": "仅导入切换规则前、没有 v2 practice 来源的历史调度事实；不参与 v2 完成数。未知 profile 必须隔离。"
-    },
     "PracticeMode": {
       "type": "string",
       "enum": [
@@ -688,7 +609,6 @@
           "type": "string",
           "enum": [
             "encounter",
-            "review",
             "practice"
           ]
         },
@@ -810,7 +730,7 @@
         "dailyNew": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 200
+          "maximum": 50
         },
         "dailyReview": {
           "type": "integer",
@@ -846,7 +766,6 @@
             "tag",
             "studyPlan",
             "encounter",
-            "review",
             "practice",
             "retraction"
           ]
@@ -1020,34 +939,6 @@
             },
             "data": {
               "$ref": "#/$defs/EncounterData"
-            }
-          },
-          "required": [
-            "entityType",
-            "entityId",
-            "revision",
-            "deletedAt",
-            "data"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "entityType": {
-              "const": "review"
-            },
-            "entityId": {
-              "$ref": "#/$defs/Uuid"
-            },
-            "revision": {
-              "$ref": "#/$defs/Revision"
-            },
-            "deletedAt": {
-              "type": "null"
-            },
-            "data": {
-              "$ref": "#/$defs/ReviewData"
             }
           },
           "required": [
@@ -1267,34 +1158,6 @@
         },
         "data": {
           "$ref": "#/$defs/EncounterData"
-        }
-      },
-      "required": [
-        "entityType",
-        "entityId",
-        "revision",
-        "deletedAt",
-        "data"
-      ],
-      "additionalProperties": false
-    },
-    "ReviewRecord": {
-      "type": "object",
-      "properties": {
-        "entityType": {
-          "const": "review"
-        },
-        "entityId": {
-          "$ref": "#/$defs/Uuid"
-        },
-        "revision": {
-          "$ref": "#/$defs/Revision"
-        },
-        "deletedAt": {
-          "type": "null"
-        },
-        "data": {
-          "$ref": "#/$defs/ReviewData"
         }
       },
       "required": [
@@ -1829,10 +1692,6 @@
         "collected": {
           "type": "boolean"
         },
-        "manualMastered": {
-          "const": false,
-          "description": "兼容占位；新规则的熟悉状态只能从学习事实投影，旧标记保存在迁移归档。"
-        },
         "notebookIds": {
           "type": "array",
           "items": {
@@ -1857,7 +1716,6 @@
         "personalMeaning",
         "note",
         "collected",
-        "manualMastered",
         "notebookIds",
         "tagIds"
       ],
@@ -1929,7 +1787,7 @@
         "dailyNew": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 200
+          "maximum": 50
         },
         "dailyReview": {
           "type": "integer",
@@ -2109,80 +1967,6 @@
       ],
       "additionalProperties": true
     },
-    "ReviewDataRead": {
-      "type": "object",
-      "properties": {
-        "word": {
-          "$ref": "#/$defs/WordRefRead"
-        },
-        "kind": {
-          "type": "string",
-          "enum": [
-            "new",
-            "review"
-          ],
-          "description": "仅在旧记录确实保存时携带，不补造历史；不参与 v2 完成数。"
-        },
-        "rating": {
-          "type": "string",
-          "enum": [
-            "again",
-            "hard",
-            "good",
-            "easy"
-          ]
-        },
-        "algorithmProfileId": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 80
-        },
-        "timeZone": {
-          "$ref": "#/$defs/TimeZoneRead",
-          "description": "仅在旧记录确实保存时携带，不补造历史；不参与 v2 完成数。"
-        },
-        "studyDay": {
-          "$ref": "#/$defs/DayRead",
-          "description": "仅在旧记录确实保存时携带，不补造历史；不参与 v2 完成数。"
-        },
-        "completionPolicy": {
-          "type": "string",
-          "enum": [
-            "lenient",
-            "normal",
-            "strict"
-          ],
-          "description": "仅在旧记录确实保存时携带，不补造历史；不参与 v2 完成数。"
-        },
-        "completed": {
-          "type": "boolean",
-          "description": "仅在旧记录确实保存时携带，不补造历史；不参与 v2 完成数。"
-        },
-        "initialDueAt": {
-          "$ref": "#/$defs/TimestampRead"
-        },
-        "occurredAt": {
-          "$ref": "#/$defs/TimestampRead"
-        },
-        "origin": {
-          "$ref": "#/$defs/OriginRead"
-        },
-        "purpose": {
-          "const": "legacy-scheduler"
-        }
-      },
-      "required": [
-        "word",
-        "rating",
-        "algorithmProfileId",
-        "initialDueAt",
-        "occurredAt",
-        "origin",
-        "purpose"
-      ],
-      "additionalProperties": true,
-      "description": "仅导入切换规则前、没有 v2 practice 来源的历史调度事实；不参与 v2 完成数。未知 profile 必须隔离。"
-    },
     "PracticeModeRead": {
       "type": "string",
       "enum": [
@@ -2319,7 +2103,6 @@
           "type": "string",
           "enum": [
             "encounter",
-            "review",
             "practice"
           ]
         },
@@ -2441,7 +2224,7 @@
         "dailyNew": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 200
+          "maximum": 50
         },
         "dailyReview": {
           "type": "integer",
@@ -2477,7 +2260,6 @@
             "tag",
             "studyPlan",
             "encounter",
-            "review",
             "practice",
             "retraction"
           ]
@@ -2651,34 +2433,6 @@
             },
             "data": {
               "$ref": "#/$defs/EncounterDataRead"
-            }
-          },
-          "required": [
-            "entityType",
-            "entityId",
-            "revision",
-            "deletedAt",
-            "data"
-          ],
-          "additionalProperties": true
-        },
-        {
-          "type": "object",
-          "properties": {
-            "entityType": {
-              "const": "review"
-            },
-            "entityId": {
-              "$ref": "#/$defs/UuidRead"
-            },
-            "revision": {
-              "$ref": "#/$defs/RevisionRead"
-            },
-            "deletedAt": {
-              "type": "null"
-            },
-            "data": {
-              "$ref": "#/$defs/ReviewDataRead"
             }
           },
           "required": [
@@ -2898,34 +2652,6 @@
         },
         "data": {
           "$ref": "#/$defs/EncounterDataRead"
-        }
-      },
-      "required": [
-        "entityType",
-        "entityId",
-        "revision",
-        "deletedAt",
-        "data"
-      ],
-      "additionalProperties": true
-    },
-    "ReviewRecordRead": {
-      "type": "object",
-      "properties": {
-        "entityType": {
-          "const": "review"
-        },
-        "entityId": {
-          "$ref": "#/$defs/UuidRead"
-        },
-        "revision": {
-          "$ref": "#/$defs/RevisionRead"
-        },
-        "deletedAt": {
-          "type": "null"
-        },
-        "data": {
-          "$ref": "#/$defs/ReviewDataRead"
         }
       },
       "required": [

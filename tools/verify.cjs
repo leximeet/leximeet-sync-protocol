@@ -29,9 +29,11 @@ const config = read('contract.json');
 assert.equal(config.domainSha256, digest('schemas/domain.v1.schema.json'));
 assert.equal(config.apiVersion, '1.0.0');
 assert.equal(config.status, config.transport === 'https-json' ? 'advance-design-baseline' : 'implementation-baseline');
-assert.equal(config.packageVersion, '1.0.0-rc.2');
+assert.equal(config.packageVersion, '1.0.0-rc.3');
 assert.equal(config.jointAcceptancePassed, false);
 assert.equal(config.runtimeImplemented, false);
+assert.equal(config.preReleaseCompatibility, 'none');
+assert.equal(config.releasedDataPolicy, 'preserve-from-application-1.0.0');
 const manifest = read('shared-manifest.json');
 for (const [name, hash] of Object.entries(manifest.sha256)) assert.equal(digest(name), hash, name + ' 与共享快照不一致');
 const profile = read('profiles/fsrs6-v1.json');
@@ -48,7 +50,7 @@ const eventExample = read('fixtures/learning-event-example.json');
 const validateExample = ajv.getSchema(domain.$id + '#/$defs/PracticeData');
 assert(validateExample(eventExample.mutation.data), ajv.errorsText(validateExample.errors));
 
-for (const [type, name] of [['review','ReviewData'],['encounter','EncounterData'],['practice','PracticeData']]) {
+for (const [type, name] of [['encounter','EncounterData'],['practice','PracticeData']]) {
   const validate = ajv.getSchema(domain.$id + '#/$defs/' + name);
   assert(validate(semantics[type]), type + ' 业务样例结构无效: ' + ajv.errorsText(validate.errors));
 }

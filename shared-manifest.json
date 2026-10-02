@@ -1,15 +1,15 @@
 {
   "authority": "leximeet-sync-protocol",
-  "contractVersion": "1.0.0-rc.2",
+  "contractVersion": "1.0.0-rc.3",
   "sha256": {
-    "schemas/domain.v1.schema.json": "4232a5beef3c129cb17388f473efac96d6a16fb7ad3f967ef8b5e25f3cc10586",
+    "schemas/domain.v1.schema.json": "b67605d1e53d9ea38c12f1ab4431f606dba06936a6d704f47fb1f725576daa75",
     "profiles/fsrs6-v1.json": "d84d325c46d2a4b50a3aa527969303bec6ac03b31e0f80199e7e23f49aec1af9",
-    "profiles/learning-sync-v1.json": "1f6503ee1dd118df09474a782532843e20070bac0830493aae1585d533a70b69",
+    "profiles/learning-sync-v1.json": "8edc0e5931b2ab6ded4623a1cf59defe2b39aad5ff76c2ed450d13256e132d68",
     "fixtures/fsrs-golden.json": "078fcaa2da81e7165e65157ff97f64c6aadbdce3923e6cb3697cf0ce2b4904a5",
-    "fixtures/semantics.json": "61ae32420f5284487fad642389dffd6f82e8716c81a4683d7592ba6dd45fbc43",
+    "fixtures/semantics.json": "b0619db1a48233e4b33fc04e616a6ebfff355aa4bd01dc429099ddf433da90e1",
     "fixtures/learning-rule-v2-vectors.json": "73b548bf79f68972c61f2badd33333dc71c932815814d63f83c50d1793b94afa",
-    "docs/学习事件与合并.md": "2630a2de71541695ee7ea9c959abb3356a2e9860495347ba3cf88e8a8d4285e0",
-    "docs/共享数据模型.md": "de761a4a6fd6fe4d44e8362a26836969ae6e6024b8e669ceaac066f3683b5726",
+    "docs/学习事件与合并.md": "eb2cc0f6ce281c963b92a2aee996f65b568aec0f0c737bc93c33ac880e914ad0",
+    "docs/共享数据模型.md": "bdc622864a7a439bacb43a510ab5a2f15fc25e02afddad960c8f7cafcddb046a",
     "fixtures/learning-event-example.json": "e172856c70fef44f0aba21b4a1c561b3835ad196c1e4a14fcb559f63fde5e937"
   }
 }
