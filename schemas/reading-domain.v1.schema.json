@@ -314,11 +314,6 @@
         "annotation": {
           "type": "object",
           "properties": {
-            "meaningSupplement": {
-              "type": "string",
-              "minLength": 0,
-              "maxLength": 4000
-            },
             "note": {
               "type": "string",
               "minLength": 0,
@@ -326,7 +321,6 @@
             }
           },
           "required": [
-            "meaningSupplement",
             "note"
           ],
           "additionalProperties": true

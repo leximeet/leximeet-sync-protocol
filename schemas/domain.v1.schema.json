@@ -185,11 +185,6 @@
         "word": {
           "$ref": "#/$defs/WordRef"
         },
-        "personalMeaning": {
-          "type": "string",
-          "minLength": 0,
-          "maxLength": 4000
-        },
         "note": {
           "type": "string",
           "minLength": 0,
@@ -206,24 +201,13 @@
           "minItems": 0,
           "maxItems": 100,
           "uniqueItems": true
-        },
-        "tagIds": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Uuid"
-          },
-          "minItems": 0,
-          "maxItems": 100,
-          "uniqueItems": true
         }
       },
       "required": [
         "word",
-        "personalMeaning",
         "note",
         "collected",
-        "notebookIds",
-        "tagIds"
+        "notebookIds"
       ],
       "additionalProperties": false
     },
@@ -249,25 +233,6 @@
         "name",
         "color",
         "position"
-      ],
-      "additionalProperties": false
-    },
-    "TagData": {
-      "type": "object",
-      "properties": {
-        "name": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 40
-        },
-        "color": {
-          "type": "string",
-          "pattern": "^#[0-9A-Fa-f]{6}$"
-        }
-      },
-      "required": [
-        "name",
-        "color"
       ],
       "additionalProperties": false
     },
@@ -387,11 +352,6 @@
         "annotation": {
           "type": "object",
           "properties": {
-            "meaningSupplement": {
-              "type": "string",
-              "minLength": 0,
-              "maxLength": 4000
-            },
             "note": {
               "type": "string",
               "minLength": 0,
@@ -399,7 +359,6 @@
             }
           },
           "required": [
-            "meaningSupplement",
             "note"
           ],
           "additionalProperties": false
@@ -633,11 +592,6 @@
     "WordPatch": {
       "type": "object",
       "properties": {
-        "personalMeaning": {
-          "type": "string",
-          "minLength": 0,
-          "maxLength": 4000
-        },
         "note": {
           "type": "string",
           "minLength": 0,
@@ -647,15 +601,6 @@
           "type": "boolean"
         },
         "notebookIds": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Uuid"
-          },
-          "minItems": 0,
-          "maxItems": 100,
-          "uniqueItems": true
-        },
-        "tagIds": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/Uuid"
@@ -685,23 +630,6 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 2000
-        }
-      },
-      "required": [],
-      "additionalProperties": false,
-      "minProperties": 1
-    },
-    "TagPatch": {
-      "type": "object",
-      "properties": {
-        "name": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 40
-        },
-        "color": {
-          "type": "string",
-          "pattern": "^#[0-9A-Fa-f]{6}$"
         }
       },
       "required": [],
@@ -763,7 +691,6 @@
           "enum": [
             "word",
             "notebook",
-            "tag",
             "studyPlan",
             "encounter",
             "practice",
@@ -848,41 +775,6 @@
             },
             "data": {
               "$ref": "#/$defs/NotebookData"
-            }
-          },
-          "required": [
-            "entityType",
-            "entityId",
-            "revision",
-            "deletedAt",
-            "data"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "entityType": {
-              "const": "tag"
-            },
-            "entityId": {
-              "$ref": "#/$defs/Uuid"
-            },
-            "revision": {
-              "$ref": "#/$defs/Revision"
-            },
-            "deletedAt": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/Timestamp"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "data": {
-              "$ref": "#/$defs/TagData"
             }
           },
           "required": [
@@ -1067,41 +959,6 @@
         },
         "data": {
           "$ref": "#/$defs/NotebookData"
-        }
-      },
-      "required": [
-        "entityType",
-        "entityId",
-        "revision",
-        "deletedAt",
-        "data"
-      ],
-      "additionalProperties": false
-    },
-    "TagRecord": {
-      "type": "object",
-      "properties": {
-        "entityType": {
-          "const": "tag"
-        },
-        "entityId": {
-          "$ref": "#/$defs/Uuid"
-        },
-        "revision": {
-          "$ref": "#/$defs/Revision"
-        },
-        "deletedAt": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Timestamp"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "data": {
-          "$ref": "#/$defs/TagData"
         }
       },
       "required": [
@@ -1679,11 +1536,6 @@
         "word": {
           "$ref": "#/$defs/WordRefRead"
         },
-        "personalMeaning": {
-          "type": "string",
-          "minLength": 0,
-          "maxLength": 4000
-        },
         "note": {
           "type": "string",
           "minLength": 0,
@@ -1700,24 +1552,13 @@
           "minItems": 0,
           "maxItems": 100,
           "uniqueItems": true
-        },
-        "tagIds": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/UuidRead"
-          },
-          "minItems": 0,
-          "maxItems": 100,
-          "uniqueItems": true
         }
       },
       "required": [
         "word",
-        "personalMeaning",
         "note",
         "collected",
-        "notebookIds",
-        "tagIds"
+        "notebookIds"
       ],
       "additionalProperties": true
     },
@@ -1743,25 +1584,6 @@
         "name",
         "color",
         "position"
-      ],
-      "additionalProperties": true
-    },
-    "TagDataRead": {
-      "type": "object",
-      "properties": {
-        "name": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 40
-        },
-        "color": {
-          "type": "string",
-          "pattern": "^#[0-9A-Fa-f]{6}$"
-        }
-      },
-      "required": [
-        "name",
-        "color"
       ],
       "additionalProperties": true
     },
@@ -1881,11 +1703,6 @@
         "annotation": {
           "type": "object",
           "properties": {
-            "meaningSupplement": {
-              "type": "string",
-              "minLength": 0,
-              "maxLength": 4000
-            },
             "note": {
               "type": "string",
               "minLength": 0,
@@ -1893,7 +1710,6 @@
             }
           },
           "required": [
-            "meaningSupplement",
             "note"
           ],
           "additionalProperties": true
@@ -2127,11 +1943,6 @@
     "WordPatchRead": {
       "type": "object",
       "properties": {
-        "personalMeaning": {
-          "type": "string",
-          "minLength": 0,
-          "maxLength": 4000
-        },
         "note": {
           "type": "string",
           "minLength": 0,
@@ -2141,15 +1952,6 @@
           "type": "boolean"
         },
         "notebookIds": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/UuidRead"
-          },
-          "minItems": 0,
-          "maxItems": 100,
-          "uniqueItems": true
-        },
-        "tagIds": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/UuidRead"
@@ -2179,23 +1981,6 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 2000
-        }
-      },
-      "required": [],
-      "additionalProperties": true,
-      "minProperties": 1
-    },
-    "TagPatchRead": {
-      "type": "object",
-      "properties": {
-        "name": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 40
-        },
-        "color": {
-          "type": "string",
-          "pattern": "^#[0-9A-Fa-f]{6}$"
         }
       },
       "required": [],
@@ -2257,7 +2042,6 @@
           "enum": [
             "word",
             "notebook",
-            "tag",
             "studyPlan",
             "encounter",
             "practice",
@@ -2342,41 +2126,6 @@
             },
             "data": {
               "$ref": "#/$defs/NotebookDataRead"
-            }
-          },
-          "required": [
-            "entityType",
-            "entityId",
-            "revision",
-            "deletedAt",
-            "data"
-          ],
-          "additionalProperties": true
-        },
-        {
-          "type": "object",
-          "properties": {
-            "entityType": {
-              "const": "tag"
-            },
-            "entityId": {
-              "$ref": "#/$defs/UuidRead"
-            },
-            "revision": {
-              "$ref": "#/$defs/RevisionRead"
-            },
-            "deletedAt": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/TimestampRead"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "data": {
-              "$ref": "#/$defs/TagDataRead"
             }
           },
           "required": [
@@ -2561,41 +2310,6 @@
         },
         "data": {
           "$ref": "#/$defs/NotebookDataRead"
-        }
-      },
-      "required": [
-        "entityType",
-        "entityId",
-        "revision",
-        "deletedAt",
-        "data"
-      ],
-      "additionalProperties": true
-    },
-    "TagRecordRead": {
-      "type": "object",
-      "properties": {
-        "entityType": {
-          "const": "tag"
-        },
-        "entityId": {
-          "$ref": "#/$defs/UuidRead"
-        },
-        "revision": {
-          "$ref": "#/$defs/RevisionRead"
-        },
-        "deletedAt": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/TimestampRead"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "data": {
-          "$ref": "#/$defs/TagDataRead"
         }
       },
       "required": [

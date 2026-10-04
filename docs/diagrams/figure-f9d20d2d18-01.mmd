@@ -1,0 +1,13 @@
+sequenceDiagram
+  participant A as Desktop 独立设备
+  participant S as 本机 HTTP 参考服务
+  participant D as 隔离 SQLite
+  participant B as Browser 独立设备
+  A->>S: push 稳定 mutationId
+  S->>D: BEGIN IMMEDIATE 获得写锁
+  S->>D: 记录 + revision + head + 日志 + 最小回执
+  S->>D: COMMIT 一起可见
+  S-->>A: applied 与 commitSeq
+  B->>S: changes 受签名和设备范围约束的游标
+  S-->>B: 固定水位的数据页 + nextCursor
+  B->>B: 本机事务安装影子和游标

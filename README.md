@@ -1,6 +1,6 @@
 # LexiMeet 云端 Sync API（LMSP）
 
-**目标 API 1.0.0，当前 1.0.0-rc.4 合同基线。** 提前稳定应用 2.0.0 的跨设备同步设计；不作为 Browser、Desktop、LMCP 首次 1.0.0 发布门槛。正式版本须等待真实云端与两个独立客户端验收。
+**目标 API 1.0.0，当前 1.0.0-rc.5 合同基线。** 提前稳定应用 2.0.0 的跨设备同步设计；不作为 Browser、Desktop、LMCP 首次 1.0.0 发布门槛。正式版本须等待真实云端与两个独立客户端验收。
 
 独立插件拥有自己的工作区；连接插件封存独立资料，不导入、不合并，退出自己的账号并停止云同步，使用 Desktop 唯一活动业务真源。宿主反向能力可选。LMCP 负责本机融合，LMSP 负责独立设备同步。保留业务合同，消费端只需 DTO/适配器，不依赖协议运行时、另一端源码或消息中间件。
 
@@ -43,6 +43,8 @@ flowchart LR
 
 机器合同：[OpenAPI](openapi.json)、[同步 Schema](schemas/sync-api.v1.schema.json)、[共享模型](schemas/domain.v1.schema.json)、[结构样例](fixtures/contracts.json)、[版本元数据](contract.json)。
 
+实施入口：[首期实施方案](docs/首期实施方案.md) · [本机联调服务](docs/本机联调服务.md) · [容量规划](docs/容量规划.md)。
+
 ## 本地验证
 
 ```sh
@@ -50,7 +52,7 @@ npm ci --ignore-scripts
 npm run verify
 ```
 
-需要 Node.js 22.12+。测试只验证合同结构和参考行为；不启动应用、不操作个人资料，不代表已通过真实跨进程或跨设备联调。`private:true`：不发布 npm SDK，Ajv 仅为开发验证依赖。
+需要 Node.js 22.13+。验证包括合同、参考学习行为及使用临时数据库的本机 HTTP/SQLite 集成；不操作个人资料，不代表真实客户端与生产 Java/MySQL 联合验收。全部本地验证与联调服务统一要求 Node.js 22.13+。`private:true`：不发布 npm SDK，Ajv 仅为开发验证依赖。
 
 ## 参考与致谢
 

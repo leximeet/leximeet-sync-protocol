@@ -1,11 +1,11 @@
 {
   "apiVersion": "1.0.0",
-  "packageVersion": "1.0.0-rc.4",
+  "packageVersion": "1.0.0-rc.5",
   "status": "advance-design-baseline",
   "runtimeImplemented": false,
   "transport": "https-json",
   "domainAuthority": "leximeet-sync-protocol",
-  "domainSha256": "b67605d1e53d9ea38c12f1ab4431f606dba06936a6d704f47fb1f725576daa75",
+  "domainSha256": "bc005c0ee7917fb761a8aa4a17a5c38765adf5d00c0e4546e2d5564eeba522d1",
   "releaseTrack": "application-2.0.0",
   "contractFrozenForImplementation": true,
   "jointAcceptancePassed": false,
@@ -24,5 +24,7 @@
     ],
     "disconnect": "resume-independent-signed-out",
     "temporaryDisconnect": "reconnect-only"
-  }
+  },
+  "referenceServerImplemented": true,
+  "referenceServerMinimumNode": "22.13.0"
 }

@@ -3,8 +3,8 @@
 // 内存参考模型用于解释和验证合同语义。不是可上线 Sync/Core 服务，也不替代数据库隔离验证。
 const { createHash } = require('node:crypto');
 const copy = value => structuredClone(value);
-const editable = new Set(['word', 'notebook', 'tag', 'studyPlan']);
-const knownTypes = new Set(['word','notebook','tag','studyPlan','encounter','practice','retraction']);
+const editable = new Set(['word', 'notebook', 'studyPlan']);
+const knownTypes = new Set(['word','notebook','studyPlan','encounter','practice','retraction']);
 function fail(code) { const error = new Error(code); error.code = code; throw error; }
 function validUnicode(value) {
   for (let i = 0; i < value.length; i++) {

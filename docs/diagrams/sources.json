@@ -14,19 +14,19 @@
       "id": "figure-57fc767aa7-01",
       "page": "docs/图解手册.md",
       "source": "docs/diagrams/figure-57fc767aa7-01.mmd",
-      "sourceSha256": "ea94ab6b3a101f2e9c769561a2bd463150c59cf8650ae0496ead0b38c665b376",
+      "sourceSha256": "29d499227a5873f1c420c69531370229696a6719a05497416c81d401badea984",
       "origin": "docs/共享数据模型.md",
       "originDiagram": 1,
-      "originDiagramSha256": "8f075ad31237df74cdd402797090040c5815eb6cce86c9d6aa09c2d1dfda062d"
+      "originDiagramSha256": "fb79da477d7c9168df905b009905bde3560bc78d4d814d401afb7e30d44f707b"
     },
     {
       "id": "figure-2e8fe0e0ce-01",
       "page": "docs/图解手册.md",
       "source": "docs/diagrams/figure-2e8fe0e0ce-01.mmd",
-      "sourceSha256": "1d0f6bccdea7047db0fa9d1f4b6132a4f7c7b94351d7650db7f1b257b4f0863f",
+      "sourceSha256": "485d6ce8919173634d9f4dda361b472d73a515207db0a6417915573c8b69c770",
       "origin": "docs/兼容与迭代.md",
       "originDiagram": 1,
-      "originDiagramSha256": "273a000744effe52ce91d6b560a0fcd1c4017d122c3057259852898403c82a37"
+      "originDiagramSha256": "5e7442a2a3c0f554f7fd18f593c60764b982cbf7099b0757677b551c05da6225"
     },
     {
       "id": "figure-2e8fe0e0ce-02",
@@ -71,7 +71,7 @@
       "sourceSha256": "9a2e9caf7e400de241dc4637f664cf34609c3ff555f0a97b266303068bd06f34",
       "origin": "docs/图表规范.md",
       "originDiagram": 1,
-      "originDiagramSha256": "5395bb36732cf0294844d1e042ee348177d49d3ee5dce009318f71aa5a882a6b"
+      "originDiagramSha256": "0052aa9cbb8784a6b718c00d6cbcc0e8ab78c2b707db2d53b3ae2deee3c26950"
     },
     {
       "id": "figure-be3f393c13-01",
@@ -126,6 +126,24 @@
       "origin": "docs/运行形态与同步边界.md",
       "originDiagram": 2,
       "originDiagramSha256": "14e845eface03df0c028f3ef50dc381f0493416674425be68ae2cf77e4fcd011"
+    },
+    {
+      "id": "figure-451911a59e-01",
+      "page": "docs/首期实施方案.md",
+      "source": "docs/diagrams/figure-451911a59e-01.mmd",
+      "sourceSha256": "31502cd9e3837e02b1ecfe989e70db6de1cf7c858823ea49f2483f02db081038",
+      "origin": "docs/首期实施方案.md",
+      "originDiagram": 1,
+      "originDiagramSha256": "51e858daa0e5d223b101a90a18b38a7b7947242366cb8cc92b788afb6105664e"
+    },
+    {
+      "id": "figure-f9d20d2d18-01",
+      "page": "docs/本机联调服务.md",
+      "source": "docs/diagrams/figure-f9d20d2d18-01.mmd",
+      "sourceSha256": "6760d28231431e9cf7e29d4a251f55326845632d20dfda258763659e66d3467b",
+      "origin": "docs/本机联调服务.md",
+      "originDiagram": 1,
+      "originDiagramSha256": "2f0ba72cc562184a9dfedffb929eb498f5e713572b0bffa600305024e966dafa"
     }
   ]
 }

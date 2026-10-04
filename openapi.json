@@ -3,7 +3,7 @@
   "info": {
     "title": "LexiMeet 云端 Sync API",
     "version": "1.0.0",
-    "description": "应用 2.0.0 云同步的前置合同基线；API 目标 1.0.0，候选 1.0.0-rc.4。预发布测试资料可重建，正式应用 1.0.0 数据必须保留；未声明云服务已实现。仅独立设备提交同步请求；连接模式插件封存资料、退出独立账号并停止同步。"
+    "description": "应用 2.0.0 云同步的前置合同基线；API 目标 1.0.0，候选 1.0.0-rc.5。预发布测试资料可重建，正式应用 1.0.0 数据必须保留；未声明云服务已实现。仅独立设备提交同步请求；连接模式插件封存资料、退出独立账号并停止同步。"
   },
   "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
   "servers": [
@@ -1577,11 +1577,6 @@
           "word": {
             "$ref": "#/components/schemas/Domain_WordRef"
           },
-          "personalMeaning": {
-            "type": "string",
-            "minLength": 0,
-            "maxLength": 4000
-          },
           "note": {
             "type": "string",
             "minLength": 0,
@@ -1598,24 +1593,13 @@
             "minItems": 0,
             "maxItems": 100,
             "uniqueItems": true
-          },
-          "tagIds": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Domain_Uuid"
-            },
-            "minItems": 0,
-            "maxItems": 100,
-            "uniqueItems": true
           }
         },
         "required": [
           "word",
-          "personalMeaning",
           "note",
           "collected",
-          "notebookIds",
-          "tagIds"
+          "notebookIds"
         ],
         "additionalProperties": false
       },
@@ -1641,25 +1625,6 @@
           "name",
           "color",
           "position"
-        ],
-        "additionalProperties": false
-      },
-      "Domain_TagData": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 40
-          },
-          "color": {
-            "type": "string",
-            "pattern": "^#[0-9A-Fa-f]{6}$"
-          }
-        },
-        "required": [
-          "name",
-          "color"
         ],
         "additionalProperties": false
       },
@@ -1779,11 +1744,6 @@
           "annotation": {
             "type": "object",
             "properties": {
-              "meaningSupplement": {
-                "type": "string",
-                "minLength": 0,
-                "maxLength": 4000
-              },
               "note": {
                 "type": "string",
                 "minLength": 0,
@@ -1791,7 +1751,6 @@
               }
             },
             "required": [
-              "meaningSupplement",
               "note"
             ],
             "additionalProperties": false
@@ -2025,11 +1984,6 @@
       "Domain_WordPatch": {
         "type": "object",
         "properties": {
-          "personalMeaning": {
-            "type": "string",
-            "minLength": 0,
-            "maxLength": 4000
-          },
           "note": {
             "type": "string",
             "minLength": 0,
@@ -2039,15 +1993,6 @@
             "type": "boolean"
           },
           "notebookIds": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Domain_Uuid"
-            },
-            "minItems": 0,
-            "maxItems": 100,
-            "uniqueItems": true
-          },
-          "tagIds": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Domain_Uuid"
@@ -2077,23 +2022,6 @@
             "type": "integer",
             "minimum": 0,
             "maximum": 2000
-          }
-        },
-        "required": [],
-        "additionalProperties": false,
-        "minProperties": 1
-      },
-      "Domain_TagPatch": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 40
-          },
-          "color": {
-            "type": "string",
-            "pattern": "^#[0-9A-Fa-f]{6}$"
           }
         },
         "required": [],
@@ -2155,7 +2083,6 @@
             "enum": [
               "word",
               "notebook",
-              "tag",
               "studyPlan",
               "encounter",
               "practice",
@@ -2240,41 +2167,6 @@
               },
               "data": {
                 "$ref": "#/components/schemas/Domain_NotebookData"
-              }
-            },
-            "required": [
-              "entityType",
-              "entityId",
-              "revision",
-              "deletedAt",
-              "data"
-            ],
-            "additionalProperties": false
-          },
-          {
-            "type": "object",
-            "properties": {
-              "entityType": {
-                "const": "tag"
-              },
-              "entityId": {
-                "$ref": "#/components/schemas/Domain_Uuid"
-              },
-              "revision": {
-                "$ref": "#/components/schemas/Domain_Revision"
-              },
-              "deletedAt": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/Domain_Timestamp"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
-              "data": {
-                "$ref": "#/components/schemas/Domain_TagData"
               }
             },
             "required": [
@@ -2459,41 +2351,6 @@
           },
           "data": {
             "$ref": "#/components/schemas/Domain_NotebookData"
-          }
-        },
-        "required": [
-          "entityType",
-          "entityId",
-          "revision",
-          "deletedAt",
-          "data"
-        ],
-        "additionalProperties": false
-      },
-      "Domain_TagRecord": {
-        "type": "object",
-        "properties": {
-          "entityType": {
-            "const": "tag"
-          },
-          "entityId": {
-            "$ref": "#/components/schemas/Domain_Uuid"
-          },
-          "revision": {
-            "$ref": "#/components/schemas/Domain_Revision"
-          },
-          "deletedAt": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Domain_Timestamp"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "data": {
-            "$ref": "#/components/schemas/Domain_TagData"
           }
         },
         "required": [
@@ -3071,11 +2928,6 @@
           "word": {
             "$ref": "#/components/schemas/Domain_WordRefRead"
           },
-          "personalMeaning": {
-            "type": "string",
-            "minLength": 0,
-            "maxLength": 4000
-          },
           "note": {
             "type": "string",
             "minLength": 0,
@@ -3092,24 +2944,13 @@
             "minItems": 0,
             "maxItems": 100,
             "uniqueItems": true
-          },
-          "tagIds": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Domain_UuidRead"
-            },
-            "minItems": 0,
-            "maxItems": 100,
-            "uniqueItems": true
           }
         },
         "required": [
           "word",
-          "personalMeaning",
           "note",
           "collected",
-          "notebookIds",
-          "tagIds"
+          "notebookIds"
         ],
         "additionalProperties": true
       },
@@ -3135,25 +2976,6 @@
           "name",
           "color",
           "position"
-        ],
-        "additionalProperties": true
-      },
-      "Domain_TagDataRead": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 40
-          },
-          "color": {
-            "type": "string",
-            "pattern": "^#[0-9A-Fa-f]{6}$"
-          }
-        },
-        "required": [
-          "name",
-          "color"
         ],
         "additionalProperties": true
       },
@@ -3273,11 +3095,6 @@
           "annotation": {
             "type": "object",
             "properties": {
-              "meaningSupplement": {
-                "type": "string",
-                "minLength": 0,
-                "maxLength": 4000
-              },
               "note": {
                 "type": "string",
                 "minLength": 0,
@@ -3285,7 +3102,6 @@
               }
             },
             "required": [
-              "meaningSupplement",
               "note"
             ],
             "additionalProperties": true
@@ -3519,11 +3335,6 @@
       "Domain_WordPatchRead": {
         "type": "object",
         "properties": {
-          "personalMeaning": {
-            "type": "string",
-            "minLength": 0,
-            "maxLength": 4000
-          },
           "note": {
             "type": "string",
             "minLength": 0,
@@ -3533,15 +3344,6 @@
             "type": "boolean"
           },
           "notebookIds": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Domain_UuidRead"
-            },
-            "minItems": 0,
-            "maxItems": 100,
-            "uniqueItems": true
-          },
-          "tagIds": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Domain_UuidRead"
@@ -3571,23 +3373,6 @@
             "type": "integer",
             "minimum": 0,
             "maximum": 2000
-          }
-        },
-        "required": [],
-        "additionalProperties": true,
-        "minProperties": 1
-      },
-      "Domain_TagPatchRead": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 40
-          },
-          "color": {
-            "type": "string",
-            "pattern": "^#[0-9A-Fa-f]{6}$"
           }
         },
         "required": [],
@@ -3649,7 +3434,6 @@
             "enum": [
               "word",
               "notebook",
-              "tag",
               "studyPlan",
               "encounter",
               "practice",
@@ -3734,41 +3518,6 @@
               },
               "data": {
                 "$ref": "#/components/schemas/Domain_NotebookDataRead"
-              }
-            },
-            "required": [
-              "entityType",
-              "entityId",
-              "revision",
-              "deletedAt",
-              "data"
-            ],
-            "additionalProperties": true
-          },
-          {
-            "type": "object",
-            "properties": {
-              "entityType": {
-                "const": "tag"
-              },
-              "entityId": {
-                "$ref": "#/components/schemas/Domain_UuidRead"
-              },
-              "revision": {
-                "$ref": "#/components/schemas/Domain_RevisionRead"
-              },
-              "deletedAt": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/Domain_TimestampRead"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
-              "data": {
-                "$ref": "#/components/schemas/Domain_TagDataRead"
               }
             },
             "required": [
@@ -3953,41 +3702,6 @@
           },
           "data": {
             "$ref": "#/components/schemas/Domain_NotebookDataRead"
-          }
-        },
-        "required": [
-          "entityType",
-          "entityId",
-          "revision",
-          "deletedAt",
-          "data"
-        ],
-        "additionalProperties": true
-      },
-      "Domain_TagRecordRead": {
-        "type": "object",
-        "properties": {
-          "entityType": {
-            "const": "tag"
-          },
-          "entityId": {
-            "$ref": "#/components/schemas/Domain_UuidRead"
-          },
-          "revision": {
-            "$ref": "#/components/schemas/Domain_RevisionRead"
-          },
-          "deletedAt": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Domain_TimestampRead"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "data": {
-            "$ref": "#/components/schemas/Domain_TagDataRead"
           }
         },
         "required": [
@@ -4406,15 +4120,14 @@
               "enum": [
                 "word",
                 "notebook",
-                "tag",
                 "studyPlan",
                 "encounter",
                 "practice",
                 "retraction"
               ]
             },
-            "minItems": 7,
-            "maxItems": 7,
+            "minItems": 6,
+            "maxItems": 6,
             "uniqueItems": true
           },
           "algorithmProfileIds": {
@@ -4688,126 +4401,6 @@
               },
               "entityType": {
                 "const": "notebook"
-              },
-              "entityId": {
-                "$ref": "#/components/schemas/Domain_Uuid"
-              },
-              "operation": {
-                "const": "restore"
-              },
-              "baseRevision": {
-                "$ref": "#/components/schemas/Domain_Revision"
-              }
-            },
-            "required": [
-              "mutationId",
-              "entityType",
-              "entityId",
-              "operation",
-              "baseRevision"
-            ],
-            "additionalProperties": false
-          },
-          {
-            "type": "object",
-            "properties": {
-              "mutationId": {
-                "$ref": "#/components/schemas/Domain_Uuid"
-              },
-              "entityType": {
-                "const": "tag"
-              },
-              "entityId": {
-                "$ref": "#/components/schemas/Domain_Uuid"
-              },
-              "operation": {
-                "const": "create"
-              },
-              "baseRevision": {
-                "const": "0"
-              },
-              "data": {
-                "$ref": "#/components/schemas/Domain_TagData"
-              }
-            },
-            "required": [
-              "mutationId",
-              "entityType",
-              "entityId",
-              "operation",
-              "baseRevision",
-              "data"
-            ],
-            "additionalProperties": false
-          },
-          {
-            "type": "object",
-            "properties": {
-              "mutationId": {
-                "$ref": "#/components/schemas/Domain_Uuid"
-              },
-              "entityType": {
-                "const": "tag"
-              },
-              "entityId": {
-                "$ref": "#/components/schemas/Domain_Uuid"
-              },
-              "operation": {
-                "const": "patch"
-              },
-              "baseRevision": {
-                "$ref": "#/components/schemas/Domain_Revision"
-              },
-              "data": {
-                "$ref": "#/components/schemas/Domain_TagPatch"
-              }
-            },
-            "required": [
-              "mutationId",
-              "entityType",
-              "entityId",
-              "operation",
-              "baseRevision",
-              "data"
-            ],
-            "additionalProperties": false
-          },
-          {
-            "type": "object",
-            "properties": {
-              "mutationId": {
-                "$ref": "#/components/schemas/Domain_Uuid"
-              },
-              "entityType": {
-                "const": "tag"
-              },
-              "entityId": {
-                "$ref": "#/components/schemas/Domain_Uuid"
-              },
-              "operation": {
-                "const": "delete"
-              },
-              "baseRevision": {
-                "$ref": "#/components/schemas/Domain_Revision"
-              }
-            },
-            "required": [
-              "mutationId",
-              "entityType",
-              "entityId",
-              "operation",
-              "baseRevision"
-            ],
-            "additionalProperties": false
-          },
-          {
-            "type": "object",
-            "properties": {
-              "mutationId": {
-                "$ref": "#/components/schemas/Domain_Uuid"
-              },
-              "entityType": {
-                "const": "tag"
               },
               "entityId": {
                 "$ref": "#/components/schemas/Domain_Uuid"
@@ -5160,6 +4753,11 @@
                 "type": "string",
                 "pattern": "^1\\.[0-9]+\\.[0-9]+(-rc\\.[1-9][0-9]*)?$",
                 "maxLength": 40
+              },
+              "maxResponseBytes": {
+                "type": "integer",
+                "minimum": 262144,
+                "maximum": 262144
               }
             },
             "required": [
@@ -5172,7 +4770,8 @@
               "snapshotLeaseSeconds",
               "learningRuleVersions",
               "mergeProfileIds",
-              "contractVersion"
+              "contractVersion",
+              "maxResponseBytes"
             ],
             "additionalProperties": true
           }

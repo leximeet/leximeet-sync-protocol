@@ -7,9 +7,9 @@ const path = require('node:path');
 const R = require('../tools/reference.cjs');
 // 参考测试只描述边界行为；符号 ID 用于让事务场景易读。真实消息还必须先通过 JSON Schema。
 const actor = {account:'account-a',workspace:'workspace-a',generation:'generation-1',device:'device-a'};
-const mutation = (id,entityId,operation='create',baseRevision='0',data={name:'默认组',color:'#000000'}) =>
-  ({mutationId:id,entityType:'tag',entityId,operation,baseRevision,...(['create','patch','append'].includes(operation) ? {data} : {})});
-const key = id => 'tag/'+id;
+const mutation = (id,entityId,operation='create',baseRevision='0',data={name:'默认组',color:'#000000',position:0}) =>
+  ({mutationId:id,entityType:'notebook',entityId,operation,baseRevision,...(['create','patch','append'].includes(operation) ? {data} : {})});
+const key = id => 'notebook/'+id;
 const fail = code => error => error.code === code;
 
 test('公共词身份取 entryId，不因归一化查词折叠大小写身份', () => {
@@ -124,7 +124,7 @@ test('事实 eventId 去重跨 mutationId，改变反馈不能覆写原事实', 
 });
 test('pull 页面与 cursor 原子安装，崩溃后整页可重试', () => {
   const state={shadow:{},outbox:[],cursor:'old'};
-  const page={changes:[{record:{entityType:'tag',entityId:'a',data:{name:'A'}}},{record:{entityType:'tag',entityId:'b',data:{name:'B'}}}],nextCursor:'new'};
+  const page={changes:[{record:{entityType:'notebook',entityId:'a',data:{name:'A'}}},{record:{entityType:'notebook',entityId:'b',data:{name:'B'}}}],nextCursor:'new'};
   assert.throws(() => R.applyPage(state,page,1),fail('SIMULATED_PAGE_ABORT'));
   assert.deepEqual(state,{shadow:{},outbox:[],cursor:'old'});
   R.applyPage(state,page); R.applyPage(state,page);
@@ -137,7 +137,7 @@ test('未知实体不能跳过后推进 cursor', () => {
 });
 test('pull 保留本地待提交字段并保留未知响应字段', () => {
   const state={shadow:{},outbox:[mutation('local','x','patch','1',{name:'本地正在改'})],cursor:'old'};
-  R.applyPage(state,{changes:[{record:{entityType:'tag',entityId:'x',revision:'2',data:{name:'远端',color:'#ffffff',futureIcon:'book'}}}],nextCursor:'new'});
+  R.applyPage(state,{changes:[{record:{entityType:'notebook',entityId:'x',revision:'2',data:{name:'远端',color:'#ffffff',futureIcon:'book'}}}],nextCursor:'new'});
   assert.equal(R.effectiveData(state,key('x')).name,'本地正在改');
   assert.equal(R.effectiveData(state,key('x')).futureIcon,'book'); assert.equal(state.outbox.length,1);
 });

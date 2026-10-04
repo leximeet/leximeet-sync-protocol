@@ -1,9 +1,9 @@
 erDiagram
   WORKSPACE ||--o{ WORD : "私人覆盖"
-  WORKSPACE ||--|| STUDY_PLAN : "当前计划"
+  WORKSPACE ||--o| STUDY_PLAN : "当前计划"
   WORD }o--o{ NOTEBOOK : "稳定ID关联"
-  WORD }o--o{ TAG : "稳定ID关联"
   WORD ||--o{ ENCOUNTER : "真实语境"
   WORD ||--o{ PRACTICE : "学习事件"
+  ENCOUNTER ||--o{ RETRACTION : "撤销引用"
   PRACTICE ||--o{ RETRACTION : "撤销引用"
   DICTIONARY ||--o{ WORD : "公共entryId"

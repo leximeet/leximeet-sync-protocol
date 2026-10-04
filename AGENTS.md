@@ -1,7 +1,7 @@
 # 契约仓库约定
 
 - 中文说明与注释；不读 docs/.chat，只在 main 工作，禁止 push / PR。
-- 当前为 1.0.0-rc.4 合同基线；首次 1.0.0 发布 Browser、Desktop、LMCP，Core 随 Desktop；LMSP 提前设计、用于应用 2.0.0，不作为首次发布门槛。
+- 当前为 1.0.0-rc.5 合同基线；首次 1.0.0 发布 Browser、Desktop、LMCP，Core 随 Desktop；LMSP 提前设计、用于应用 2.0.0，不作为首次发布门槛。
 - 冻结设计不等于消费端已实现或已联合验收。学习规则、API、Dictionary 和应用版本分别管理。
 - 完整共享模型/学习规则以 Sync 仓为维护源；LMCP 仅保存 reading-domain 同哈希子集，不复制学习 profile；无运行时跨仓依赖。
 - Schema、语义、样例、OpenAPI、方法表与文档一致；运行 npm run verify，不放宽断言修绿。
