@@ -1,0 +1,4 @@
+flowchart LR
+  B[独立 Browser] -.->|"应用 2.0.0 HTTPS Sync"| C[Cloud]
+  D[Desktop 与 Core] -.->|"应用 2.0.0 HTTPS Sync"| C
+  P[连接 Browser] <-->|首次 1.0.0 双向 LMCP| D

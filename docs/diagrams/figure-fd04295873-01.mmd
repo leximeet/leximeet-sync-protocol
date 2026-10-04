@@ -1,0 +1,9 @@
+flowchart LR
+  A[Desktop 本地事务] --> AO[Outbox A]
+  AO --> C[HTTPS push 云端工作区]
+  B[独立 Browser 本地事务] --> BO[Outbox B]
+  BO --> C
+  C -->|changes / snapshot| AS[远端影子 A + 待提交覆盖]
+  C -->|changes / snapshot| BS[远端影子 B + 待提交覆盖]
+  AS --> AP[本机重算投影]
+  BS --> BP[本机重算投影]

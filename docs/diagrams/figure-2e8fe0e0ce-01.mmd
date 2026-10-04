@@ -1,0 +1,8 @@
+flowchart LR
+  A[rc.4 新模型与隔离测试] --> B[Browser 与 Core 各自实现]
+  B --> C[真实 Native Host 联调]
+  C --> D[Browser Desktop LMCP 正式 1.0.0]
+  A --> E[LMSP 提前设计]
+  E --> F[云服务与独立设备实现]
+  D -->|保留正式资料| F
+  F --> G[应用 2.0.0 云同步验收]

@@ -1,0 +1,7 @@
+flowchart LR
+  B("独立 Browser：本地库与 outbox") -->|用户触发同步| C("云端工作区：记录、事件、回执")
+  D("Desktop：本地库与 outbox") -->|用户触发同步| C
+  C -->|固定水位快照或增量| BS("Browser 远端影子")
+  C -->|固定水位快照或增量| DS("Desktop 远端影子")
+  BS --> BP("叠加本地意图并重算展示")
+  DS --> DP("叠加本地意图并重算展示")

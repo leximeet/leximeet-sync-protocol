@@ -1,0 +1,5 @@
+stateDiagram-v2
+  Independent --> Connected: 冻结 A 退出账号 停止同步
+  Connected --> IndependentSignedOut: 明确恢复独立
+  IndependentSignedOut --> SignedInPaused: 用户重新登录原账号
+  SignedInPaused --> Independent: 用户明确启用原空间同步

@@ -1,0 +1,14 @@
+sequenceDiagram
+  participant A as 独立端
+  participant C as Cloud
+  participant B as 另一独立端
+  A->>A: 事务保存事实和 outbox
+  A->>C: push 原 mutationId
+  C->>C: 记录 + 回执 + commitSeq 原子提交
+  C--xA: ACK 丢失
+  A->>C: receipts/query 或重试
+  C-->>A: 原提交结果
+  B->>C: changes(cursor)
+  C-->>B: 数据页 + nextCursor
+  B->>B: 影子页和 cursor 同事务安装
+  B->>B: 叠加待提交事实并重建投影

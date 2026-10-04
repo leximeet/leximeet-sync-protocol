@@ -1,0 +1,5 @@
+flowchart LR
+  I[独立 Browser A] -->|自己的认证与 Client| C[Sync API]
+  D[Desktop B] -->|自己的认证与 Client| C
+  B[连接 Browser] <-->|LMCP| D
+  B -.-> A[封存 A 账号退出 无云任务]

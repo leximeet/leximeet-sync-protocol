@@ -4,6 +4,17 @@
 
 独立插件拥有自己的工作区；连接插件封存独立资料，不导入、不合并，退出自己的账号并停止云同步，使用 Desktop 唯一活动业务真源。宿主反向能力可选。LMCP 负责本机融合，LMSP 负责独立设备同步。保留业务合同，消费端只需 DTO/适配器，不依赖协议运行时、另一端源码或消息中间件。
 
+<!-- leximeet-diagram: figure-b335630551-01 -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/rendered/figure-b335630551-01.dark.svg">
+  <img src="docs/diagrams/rendered/figure-b335630551-01.light.svg" alt="本节流程与关系图，明暗主题自适应">
+</picture>
+
+<details>
+<summary>查看和编辑 Mermaid 源码</summary>
+
+[图源文件](docs/diagrams/figure-b335630551-01.mmd)
+
 ```mermaid
 flowchart LR
   B[独立 Browser] -.->|"应用 2.0.0 HTTPS Sync"| C[Cloud]
@@ -11,9 +22,14 @@ flowchart LR
   P[连接 Browser] <-->|首次 1.0.0 双向 LMCP| D
 ```
 
+</details>
+<!-- /leximeet-diagram -->
+
 正式 1.0.0 尚未发布：预发布实现可直接覆盖，隔离测试资料可重建，不要求旧库迁移。正式 1.0.0 发布后开始保护用户资料和已发布合同；应用 2.0.0 首次云同步须保留正式 1.0.0 的学习记录。
 
 ## 阅读顺序
+
+先读[设计导读](docs/设计导读.md)，用两台独立设备的例子理解事件、分数、FSRS、冲突和资源缺失；再按以下顺序进入完整合同。
 
 1. [运行形态与同步边界](docs/运行形态与同步边界.md)
 2. [版本范围与迭代](docs/兼容与迭代.md)
@@ -22,6 +38,8 @@ flowchart LR
 5. [学习事件与合并](docs/学习事件与合并.md)
 6. [接口规范](docs/接口规范.md)
 7. [实现与验收](docs/实现与验收.md)
+
+图解阅读：[设计导读](docs/设计导读.md) · [规范图解手册](docs/图解手册.md)。
 
 机器合同：[OpenAPI](openapi.json)、[同步 Schema](schemas/sync-api.v1.schema.json)、[共享模型](schemas/domain.v1.schema.json)、[结构样例](fixtures/contracts.json)、[版本元数据](contract.json)。
 
