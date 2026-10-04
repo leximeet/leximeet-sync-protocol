@@ -36,4 +36,6 @@ npm run verify
 
 ## 参考与致谢
 
-公共结构来自 [leximeet-dictionary](https://github.com/leximeet/leximeet-dictionary)，学习业务与向量来源于 [Desktop Core](https://github.com/leximeet/leximeet-desktop-core)。感谢 [Chrome Native Messaging](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging)、[JSON Schema](https://json-schema.org/draft/2020-12)、[OpenAPI](https://spec.openapis.org/oas/v3.1.1.html)、[Ajv](https://ajv.js.org/) 及 [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785)。许可见 [LICENSE](LICENSE)。
+公共结构来自 [leximeet-dictionary](https://github.com/leximeet/leximeet-dictionary)，学习业务与向量来源于 [Desktop Core](https://github.com/leximeet/leximeet-desktop-core)。感谢 [Chrome Native Messaging](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging)、[JSON Schema](https://json-schema.org/draft/2020-12)、[OpenAPI](https://spec.openapis.org/oas/v3.1.1.html)、[Ajv](https://ajv.js.org/) 及 [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785)。词遇自有代码与文档采用 [AGPL-3.0-only](LICENSE)，详见[许可边界](docs/许可证.md)。
+
+[统一文档源](https://github.com/leximeet/leximeet.github.io/tree/main/docs) · [许可范围](docs/许可证.md)
