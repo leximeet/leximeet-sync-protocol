@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('node:fs');
+const { attemptBinding } = require('../../tools/learning-reference.cjs');
 const path = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
 const { randomUUID, randomBytes, createHmac, timingSafeEqual } = require('node:crypto');
@@ -239,7 +240,7 @@ class SyncDatabase {
           this.db.prepare('INSERT INTO practice_sequences VALUES (?, ?, ?, ?, ?)').run(
             workspaceId, generation, next.data.origin.deviceId, next.data.deviceSeq, next.entityId);
           this.db.prepare('INSERT OR IGNORE INTO attempt_bindings VALUES (?, ?, ?, ?)').run(
-            workspaceId, generation, next.data.attemptId, hash({ word: next.data.word, mode: next.data.mode }));
+            workspaceId, generation, next.data.attemptId, attemptBinding(next.data));
         }
         this.fault('afterLog', mutation);
         receipt = this.receipt(mutation, 'applied', null, seq);
@@ -264,7 +265,7 @@ class SyncDatabase {
     if (sequence && sequence.entity_id !== next.entityId) reject('DEVICE_SEQUENCE_REUSED');
     const attempt = this.db.prepare('SELECT binding FROM attempt_bindings WHERE workspace_id=? AND generation=? AND attempt_id=?')
       .get(workspace.workspace_id, workspace.generation, data.attemptId);
-    if (attempt && attempt.binding !== hash({ word: data.word, mode: data.mode })) reject('ATTEMPT_BINDING_MISMATCH');
+    if (attempt && attempt.binding !== attemptBinding(data)) reject('ATTEMPT_BINDING_MISMATCH');
   }
 
   push(identity, id, request) {

@@ -15,6 +15,12 @@ function nextDay(at, zone) {
   }
   return instant(high);
 }
+function attemptBinding(data) {
+  const binding = {word: data.word, mode: data.mode};
+  const q = data.evidence?.dictionaryQuestion;
+  if (q) binding.dictionaryQuestion = {questionId: q.questionId, releaseSha256: q.releaseSha256};
+  return hash(binding);
+}
 function ordered(events) {
   const ids = new Map(), seqs = new Map(), attempts = new Map();
   for (const e of events) {
@@ -23,7 +29,7 @@ function ordered(events) {
     const sequence = e.data.origin.deviceId + '/' + e.data.deviceSeq;
     if (seqs.has(sequence) && seqs.get(sequence) !== e.entityId) reject('DEVICE_SEQUENCE_REUSED');
     seqs.set(sequence,e.entityId);
-    const binding = hash({word:e.data.word,mode:e.data.mode});
+    const binding = attemptBinding(e.data);
     if (attempts.has(e.data.attemptId) && attempts.get(e.data.attemptId) !== binding) reject('ATTEMPT_BINDING_MISMATCH');
     attempts.set(e.data.attemptId,binding);
   }
@@ -31,6 +37,11 @@ function ordered(events) {
     compare(a.data.origin.deviceId,b.data.origin.deviceId) || compare(BigInt(a.data.deviceSeq),BigInt(b.data.deviceSeq)) || compare(a.entityId,b.entityId));
 }
 function validatePractice(data) {
+  // 题库和读音随词包分发，云端只保存这次选择对应的题源证据。
+  const q = data.evidence?.dictionaryQuestion;
+  if (q && (data.word.kind !== 'dictionary' || data.mode !== 'meaning-choice' ||
+      q.questionId !== data.word.entryId + ':' + q.kind ||
+      (data.signal === 'answer') !== Object.hasOwn(q, 'selectedChoiceId'))) reject('INVALID_DICTIONARY_QUESTION');
   if (data.ruleVersion !== 'leximeet.learning/2' || data.mergeProfileId !== 'leximeet.learning-sync/1') reject('UNSUPPORTED_PROFILE');
   if (data.algorithmProfileId !== 'leximeet.fsrs6/1') reject('UNSUPPORTED_PROFILE');
   if (BigInt(data.deviceSeq) < 1n || BigInt(data.logicalClock) < 1n) reject('INVALID_EVENT_ORDER');
@@ -95,4 +106,4 @@ function validSource(source, collectionIntent) {
     if (!['https:','http:'].includes(url.protocol) || url.username || url.password || url.hash || collectionIntent!=='collect') reject('INVALID_SOURCE');
   } else if (!['manual','clipboard'].includes(source.kind) || source.url!==null || collectionIntent!==(source.kind==='clipboard'?'context-only':'collect')) reject('INVALID_SOURCE');
 }
-module.exports={ordered,nextDay,validatePractice,project,validSource};
+module.exports={attemptBinding,ordered,nextDay,validatePractice,project,validSource};

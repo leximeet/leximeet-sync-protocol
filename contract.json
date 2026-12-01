@@ -1,11 +1,11 @@
 {
   "apiVersion": "1.0.0",
-  "packageVersion": "1.0.0-rc.5",
+  "packageVersion": "1.1.0",
   "status": "advance-design-baseline",
   "runtimeImplemented": false,
   "transport": "https-json",
   "domainAuthority": "leximeet-sync-protocol",
-  "domainSha256": "bc005c0ee7917fb761a8aa4a17a5c38765adf5d00c0e4546e2d5564eeba522d1",
+  "domainSha256": "77ddfc8f08dc3197f1a207263031d6773b7f6b97d4331c025c04d59f1d8297a4",
   "releaseTrack": "application-2.0.0",
   "contractFrozenForImplementation": true,
   "jointAcceptancePassed": false,

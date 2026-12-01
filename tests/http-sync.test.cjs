@@ -518,3 +518,24 @@ test('HTTP：结构合法且请求未超限的超大单条记录保存拒绝回�
   assert.equal((await h.request(h.route(''))).value.data.headSeq, '0');
   assert.equal((await h.receipts([event.mutationId])).value.data.receipts[0].status, 'rejected');
 });
+
+test('HTTP：两端同步词库选择题的题源和选择，拒绝跨词与改变题包的重试', async t => {
+  const h = await harness(t);
+  const before = await h.cursor(h.b, 'browser-a');
+  const data = structuredClone(semantics.practice);
+  Object.assign(data, {mode:'meaning-choice', signal:'answer', correct:true, assisted:false});
+  data.word.release = '0.0.5';
+  data.origin.deviceId = h.a.deviceId;
+  data.evidence.dictionaryQuestion = {releaseSha256:'c69eb80f44e8d8b00710cce3ac4de26d3eaf79cd2a2f6c92d63d06cc53402505', questionId:data.word.entryId + ':meaning_choice', kind:'meaning_choice', selectedChoiceId:'D'};
+  const event = mutation('practice', randomUUID(), 'append', data);
+  assert.equal((await h.push([event])).value.data.receipts[0].status, 'applied');
+  const changes = await h.changes(before, h.b, 'browser-a');
+  validate('ChangesResponse', changes.value);
+  assert.deepEqual(changes.value.data.changes[0].record.data.evidence, data.evidence);
+  const changed = structuredClone(data);
+  changed.deviceSeq = '2'; changed.logicalClock = '2';
+  changed.evidence.dictionaryQuestion.releaseSha256 = 'a'.repeat(64);
+  assert.equal((await h.push([mutation('practice', randomUUID(), 'append', changed)])).value.data.receipts[0].error.code, 'ATTEMPT_BINDING_MISMATCH');
+  changed.evidence.dictionaryQuestion.questionId = randomUUID() + ':meaning_choice';
+  assert.equal((await h.push([mutation('practice', randomUUID(), 'append', changed)])).value.data.receipts[0].error.code, 'INVALID_DICTIONARY_QUESTION');
+});

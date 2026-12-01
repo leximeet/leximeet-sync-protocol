@@ -26,7 +26,7 @@
         "mergeProfileIds": [
           "leximeet.learning-sync/1"
         ],
-        "contractVersion": "1.0.0-rc.5",
+        "contractVersion": "1.1.0",
         "maxResponseBytes": 262144
       }
     },

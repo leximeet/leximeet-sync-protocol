@@ -29,7 +29,7 @@ const config = read('contract.json');
 assert.equal(config.domainSha256, digest('schemas/domain.v1.schema.json'));
 assert.equal(config.apiVersion, '1.0.0');
 assert.equal(config.status, config.transport === 'https-json' ? 'advance-design-baseline' : 'implementation-baseline');
-assert.equal(config.packageVersion, '1.0.0-rc.5');
+assert.equal(config.packageVersion, '1.1.0');
 assert.deepEqual(require('./export-reading-domain.cjs').build(), read('schemas/reading-domain.v1.schema.json'));
 assert.equal(config.connectedClientPolicy.independentAccount, 'signed-out');
 assert.equal(read('schemas/sync-api.v1.schema.json').$defs.Client.properties.mode.const, 'independent');

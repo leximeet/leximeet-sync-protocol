@@ -3,7 +3,7 @@
   "info": {
     "title": "LexiMeet 云端 Sync API",
     "version": "1.0.0",
-    "description": "应用 2.0.0 云同步的前置合同基线；API 目标 1.0.0，候选 1.0.0-rc.5。预发布测试资料可重建，正式应用 1.0.0 数据必须保留；未声明云服务已实现。仅独立设备提交同步请求；连接模式插件封存资料、退出独立账号并停止同步。"
+    "description": "应用 2.0.0 云同步的前置合同基线；API 目标 1.0.0，候选 1.1.0。预发布测试资料可重建，正式应用 1.0.0 数据必须保留；未声明云服务已实现。仅独立设备提交同步请求；连接模式插件封存资料、退出独立账号并停止同步。"
   },
   "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
   "servers": [
@@ -1918,6 +1918,42 @@
               },
               "judgeVersion": {
                 "const": "leximeet.judge/1"
+              },
+              "dictionaryQuestion": {
+                "type": "object",
+                "properties": {
+                  "releaseSha256": {
+                    "$ref": "#/components/schemas/Domain_Sha256"
+                  },
+                  "questionId": {
+                    "type": "string",
+                    "maxLength": 128,
+                    "pattern": "^[a-f0-9-]{36}:(meaning_choice|context_cloze|word_choice|reference_choice|form_choice)$"
+                  },
+                  "kind": {
+                    "enum": [
+                      "meaning_choice",
+                      "context_cloze",
+                      "word_choice",
+                      "reference_choice",
+                      "form_choice"
+                    ]
+                  },
+                  "selectedChoiceId": {
+                    "enum": [
+                      "A",
+                      "B",
+                      "C",
+                      "D"
+                    ]
+                  }
+                },
+                "required": [
+                  "releaseSha256",
+                  "questionId",
+                  "kind"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [
@@ -3269,6 +3305,42 @@
               },
               "judgeVersion": {
                 "const": "leximeet.judge/1"
+              },
+              "dictionaryQuestion": {
+                "type": "object",
+                "properties": {
+                  "releaseSha256": {
+                    "$ref": "#/components/schemas/Domain_Sha256Read"
+                  },
+                  "questionId": {
+                    "type": "string",
+                    "maxLength": 128,
+                    "pattern": "^[a-f0-9-]{36}:(meaning_choice|context_cloze|word_choice|reference_choice|form_choice)$"
+                  },
+                  "kind": {
+                    "enum": [
+                      "meaning_choice",
+                      "context_cloze",
+                      "word_choice",
+                      "reference_choice",
+                      "form_choice"
+                    ]
+                  },
+                  "selectedChoiceId": {
+                    "enum": [
+                      "A",
+                      "B",
+                      "C",
+                      "D"
+                    ]
+                  }
+                },
+                "required": [
+                  "releaseSha256",
+                  "questionId",
+                  "kind"
+                ],
+                "additionalProperties": true
               }
             },
             "required": [
